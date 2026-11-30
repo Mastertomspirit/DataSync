@@ -115,7 +115,7 @@
 		<dep_glassfish.jakarta.json.version>2.0.1</dep_glassfish.jakarta.json.version>
 		<dep_junit-jupiter>6.1.3</dep_junit-jupiter>
 		<dep_junit-platform>6.1.3</dep_junit-platform>
-		<dep_mockito>5.24.0</dep_mockito>
+		<dep_mockito>5.25.0</dep_mockito>
 		<dep_bytebuddy>1.18.17</dep_bytebuddy>
 		<dep_jimfs.version>1.3.2</dep_jimfs.version>
 	</properties>

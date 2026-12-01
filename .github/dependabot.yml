@@ -9,7 +9,7 @@ updates:
     target-branch: "dev"
     schedule:
       interval: "daily"
-      time: "08:30"
+      time: "10:30"
       timezone: "Europe/Berlin"
     
     # Specifies the GitHub usernames of individuals requested to review the created PRs
@@ -23,15 +23,28 @@ updates:
     labels:
       - "dependencies"
 
+    # Commit messages settings
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+      
   # ==========================================================================
-  # 3. GITHUB ACTIONS CONFIGURATION
+  # 2. GITHUB ACTIONS CONFIGURATION
   # ==========================================================================
   - package-ecosystem: "github-actions"
+    target-branch: "dev"
     directory: "/"
     schedule:
       interval: "daily"
+      time: "10:45"
+      timezone: "Europe/Berlin"
     reviewers:
       - "mastertomspirit"
     labels:
       - "dependencies"
       - "github-actions"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+      

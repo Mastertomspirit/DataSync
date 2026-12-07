@@ -108,6 +108,11 @@ public final class FileAttributes implements Comparable<FileAttributes> {
 		if( getClass() != obj.getClass() )
 			return false;
 		final FileAttributes other = (FileAttributes) obj;
+		if( createTimeString == null ) {
+			if( other.createTimeString != null )
+				return false;
+		}else if( !other.createTimeString.equals( createTimeString ) )
+			return false;
 		if( fileHash == null ) {
 			if( other.fileHash != null )
 				return false;
@@ -128,9 +133,7 @@ public final class FileAttributes implements Comparable<FileAttributes> {
 				return false;
 		}else if( !modTimeString.equals( other.modTimeString ) )
 			return false;
-		if( size != other.size )
-			return false;
-		return true;
+		return size == other.size;
 	}
 
 	@Override

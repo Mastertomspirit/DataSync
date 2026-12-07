@@ -145,7 +145,7 @@
 				<version>${pl_formatter}</version>
 				<configuration>
 					<configFile>buildConfig/formatter.xml</configFile>
-					<encoding>UTF-8</encoding>
+					<encoding>${project.build.sourceEncoding}</encoding>
 					<compilerSource>${javaVersion}</compilerSource>
 					<compilerCompliance>${javaVersion}</compilerCompliance>
 					<removeTrailingWhitespace>true</removeTrailingWhitespace>
@@ -740,10 +740,10 @@
 					<failOnViolation>true</failOnViolation>
 					<printFailingErrors>true</printFailingErrors>
 					<analysisCache>true</analysisCache>
+					<analysisCacheLocation>${project.basedir}/.cache/pmd.cache</analysisCacheLocation>
 					<excludes>
 						<exclude>**/generated/**</exclude>
 					</excludes>
-					<analysisCacheLocation>${project.basedir}/.cache/pmd.cache</analysisCacheLocation>
 					<rulesets>
 						<ruleset>${project.basedir}/buildConfig/pmd-ruleset.xml</ruleset>
 					</rulesets>

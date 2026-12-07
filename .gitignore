@@ -1,6 +1,7 @@
 ideen.md
 gui.md
 release-nodes*
+DataSync.iml
 
 .classpath
 .project
@@ -9,6 +10,8 @@ release-nodes*
 .ruleset
 .settings/
 .cache/
+.idea/
+.continue/
 
 target/
 pom.xml.tag

@@ -162,7 +162,8 @@ class SyncFiles {
 				fileTimeToString( FileTime.fromMillis( 1641346622384L ) ), // NEWER timestamp
 				FileTime.fromMillis( 1641346622384L ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 		syncMap.put( Paths.get( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 
 		// ============================================================
@@ -216,7 +217,8 @@ class SyncFiles {
 				fileTimeToString( FileTime.fromMillis( 1641336622384L ) ), // NEWER
 				FileTime.fromMillis( 1641336622384L ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 		sourceMap.put( sourcePath.resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 		expectedFileLists.get( 0 ).put( sourcePath.resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 
@@ -228,7 +230,8 @@ class SyncFiles {
 				fileTimeToString( FileTime.fromMillis( 1641335622384L ) ), // OLDER
 				FileTime.fromMillis( 1641335622384L ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 		destMap.put( destPath.resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 		syncMap.put( Paths.get( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 
@@ -245,7 +248,8 @@ class SyncFiles {
 				fileTimeToString( FileTime.fromMillis( 1641335622384L ) ), // OLDER
 				FileTime.fromMillis( 1641335622384L ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 		sourceMap.put( sourcePath.resolve( "testDir" ).resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 		syncMap.put( Paths.get( "testDir", entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 
@@ -257,7 +261,8 @@ class SyncFiles {
 				fileTimeToString( FileTime.fromMillis( 1641336622384L ) ), // NEWER
 				FileTime.fromMillis( 1641336622384L ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 		destMap.put( destPath.resolve( "testDir" ).resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 		expectedFileLists.get( 1 ).put( destPath.resolve( "testDir" ).resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 
@@ -274,7 +279,8 @@ class SyncFiles {
 				fileTimeToString( FileTime.fromMillis( 1641346622384L ) ), // MUCH NEWER
 				FileTime.fromMillis( 1641346622384L ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 		sourceMap.put( sourcePath.resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 		syncMap.put( Paths.get( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 		expectedFileLists.get( 0 ).put( sourcePath.resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
@@ -287,7 +293,8 @@ class SyncFiles {
 				fileTimeToString( FileTime.fromMillis( 1641336622384L ) ), // OLDER
 				FileTime.fromMillis( 1641336622384L ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 		destMap.put( destPath.resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 
 		// ============================================================
@@ -303,7 +310,8 @@ class SyncFiles {
 				fileTimeToString( FileTime.fromMillis( 1641336622384L ) ), // OLDER
 				FileTime.fromMillis( 1641336622384L ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 		sourceMap.put( sourcePath.resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 
 		// Destination version - MUCH NEWER (1641346622384L >> 1641336622384L)
@@ -314,7 +322,8 @@ class SyncFiles {
 				fileTimeToString( FileTime.fromMillis( 1641346622384L ) ), // MUCH NEWER
 				FileTime.fromMillis( 1641346622384L ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 		destMap.put( destPath.resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 		syncMap.put( Paths.get( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
 		expectedFileLists.get( 1 ).put( destPath.resolve( entry.asJsonObject().getString( "relativeFilePath" ) ), file );
@@ -337,7 +346,8 @@ class SyncFiles {
 				entry.asJsonObject().getString( "modTimeString" ),
 				FileTime.fromMillis( Long.parseLong( entry.asJsonObject().get( "modTime" ).toString() ) ),
 				Long.parseLong( entry.asJsonObject().get( "size" ).toString() ),
-				entry.asJsonObject().getString( "fileHash" ) );
+				entry.asJsonObject().getString( "fileHash" )
+		);
 	}
 
 	/**

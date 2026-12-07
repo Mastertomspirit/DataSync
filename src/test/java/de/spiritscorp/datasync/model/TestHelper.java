@@ -119,60 +119,81 @@ class TestHelper {
 	 */
 	void createSource( Map<Path, FileAttributes> map ) {
 		// File 0: size=12, modTime=time[2], hash=1a60... (duplicate with file 4)
-		map.put( sourceList.get( 0 ), new FileAttributes(
-				paths.get( 0 ).relativize( sourceList.get( 0 ) ),
-				fileTimeToString( time[0] ), time[1],
-				fileTimeToString( time[2] ), time[2],
-				12L,
-				"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				sourceList.get( 0 ), new FileAttributes(
+						paths.get( 0 ).relativize( sourceList.get( 0 ) ),
+						fileTimeToString( time[0] ), time[1],
+						fileTimeToString( time[2] ), time[2],
+						12L,
+						"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 1: size=102, modTime=time[3], hash=3330...
-		map.put( sourceList.get( 1 ), new FileAttributes(
-				paths.get( 0 ).relativize( sourceList.get( 1 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				102L,
-				"3330b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				sourceList.get( 1 ), new FileAttributes(
+						paths.get( 0 ).relativize( sourceList.get( 1 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						102L,
+						"3330b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 2: size=120, modTime=time[1], hash=44b9... (different from dest)
-		map.put( sourceList.get( 2 ), new FileAttributes(
-				paths.get( 0 ).relativize( sourceList.get( 2 ) ),
-				fileTimeToString( time[2] ), time[3],
-				fileTimeToString( time[1] ), time[1],
-				120L,
-				"44b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				sourceList.get( 2 ), new FileAttributes(
+						paths.get( 0 ).relativize( sourceList.get( 2 ) ),
+						fileTimeToString( time[2] ), time[3],
+						fileTimeToString( time[1] ), time[1],
+						120L,
+						"44b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 3: size=125, modTime=time[2], hash=5520...
-		map.put( sourceList.get( 3 ), new FileAttributes(
-				paths.get( 0 ).relativize( sourceList.get( 3 ) ),
-				fileTimeToString( time[3] ), time[1],
-				fileTimeToString( time[2] ), time[2],
-				125L,
-				"5520b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				sourceList.get( 3 ), new FileAttributes(
+						paths.get( 0 ).relativize( sourceList.get( 3 ) ),
+						fileTimeToString( time[3] ), time[1],
+						fileTimeToString( time[2] ), time[2],
+						125L,
+						"5520b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 4: testDir/testFile0.txt, size=12, modTime=time[3], hash=1a60... (duplicate with file 0)
-		map.put( sourceList.get( 4 ), new FileAttributes(
-				paths.get( 0 ).relativize( sourceList.get( 4 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				sourceList.get( 4 ), new FileAttributes(
+						paths.get( 0 ).relativize( sourceList.get( 4 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 5: testDir/testFile1.txt, size=12, modTime=time[3], hash=abb0... (duplicate with file 6)
-		map.put( sourceList.get( 5 ), new FileAttributes(
-				paths.get( 0 ).relativize( sourceList.get( 5 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"abb0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				sourceList.get( 5 ), new FileAttributes(
+						paths.get( 0 ).relativize( sourceList.get( 5 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"abb0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 6: testDir/testFile2.txt, size=12, modTime=time[4], hash=abb0... (duplicate with file 5)
-		map.put( sourceList.get( 6 ), new FileAttributes(
-				paths.get( 0 ).relativize( sourceList.get( 6 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[4] ), time[4],
-				12L,
-				"abb0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				sourceList.get( 6 ), new FileAttributes(
+						paths.get( 0 ).relativize( sourceList.get( 6 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[4] ), time[4],
+						12L,
+						"abb0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 	}
 
 	/**
@@ -187,68 +208,92 @@ class TestHelper {
 	 */
 	void createDest( Map<Path, FileAttributes> map ) {
 		// File 0: size=12, modTime=time[2], hash=1a60... (matches source file 0)
-		map.put( destList.get( 0 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 0 ) ),
-				fileTimeToString( time[0] ), time[1],
-				fileTimeToString( time[2] ), time[2],
-				12L,
-				"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				destList.get( 0 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 0 ) ),
+						fileTimeToString( time[0] ), time[1],
+						fileTimeToString( time[2] ), time[2],
+						12L,
+						"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 1: size=102, modTime=time[3], hash=3330... (matches source file 1)
-		map.put( destList.get( 1 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 1 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				102L,
-				"3330b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				destList.get( 1 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 1 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						102L,
+						"3330b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 2: size=120, modTime=time[1], hash=aaa9... (different from source file 2)
-		map.put( destList.get( 2 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 2 ) ),
-				fileTimeToString( time[2] ), time[3],
-				fileTimeToString( time[1] ), time[1],
-				120L,
-				"aaa9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				destList.get( 2 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 2 ) ),
+						fileTimeToString( time[2] ), time[3],
+						fileTimeToString( time[1] ), time[1],
+						120L,
+						"aaa9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 3: testDir/testFile0.txt, size=12, modTime=time[3], hash=1a60... (matches source file 4)
-		map.put( destList.get( 3 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 3 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				destList.get( 3 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 3 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 4: testDir/testFile1.txt, size=12, modTime=time[3], hash=1a60... (mismatched hash)
-		map.put( destList.get( 4 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 4 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				destList.get( 4 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 4 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 5: testDir/testFile2.txt, size=12, modTime=time[3], hash=abb0... (matches source file 5)
-		map.put( destList.get( 5 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 5 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"abb0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				destList.get( 5 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 5 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"abb0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 6: testDir/testFile3.txt, size=12, modTime=time[3], hash=ccc0...
-		map.put( destList.get( 6 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 6 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"ccc0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				destList.get( 6 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 6 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"ccc0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// File 7: testDir/testFile4.txt, size=12, modTime=time[3], hash=ccc0... (duplicate of file 6)
-		map.put( destList.get( 7 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 7 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"ccc0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		map.put(
+				destList.get( 7 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 7 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"ccc0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 	}
 
 	/**
@@ -329,12 +374,10 @@ class TestHelper {
 	 * @param fileTime The FileTime to convert
 	 * @return Formatted time string (e.g., "04.01.2022 20:33:38")
 	 */
-	String fileTimeToString( FileTime fileTime ) {
-		return fileTime.toInstant()
-				.atZone( ZoneId.systemDefault() )
-				.toLocalDateTime()
-				.format( DateTimeFormatter.ofPattern( "dd.MM.yyyy  HH:mm:ss" ) );
-	}
+	String fileTimeToString( FileTime fileTime ) { return fileTime.toInstant()
+			.atZone( ZoneId.systemDefault() )
+			.toLocalDateTime()
+			.format( DateTimeFormatter.ofPattern( "dd.MM.yyyy  HH:mm:ss" ) ); }
 
 	/**
 	 * Creates and returns the expected sync file lists for testing purposes.
@@ -370,40 +413,55 @@ class TestHelper {
 	 */
 	public void createBackupFiles( Map<Path, FileAttributes> sourceMap, Map<Path, FileAttributes> destMap ) {
 		// Source files for backup
-		sourceMap.put( sourceList.get( 3 ), new FileAttributes(
-				paths.get( 0 ).relativize( sourceList.get( 3 ) ),
-				fileTimeToString( time[3] ), time[1],
-				fileTimeToString( time[2] ), time[2],
-				125L,
-				"5520b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		sourceMap.put(
+				sourceList.get( 3 ), new FileAttributes(
+						paths.get( 0 ).relativize( sourceList.get( 3 ) ),
+						fileTimeToString( time[3] ), time[1],
+						fileTimeToString( time[2] ), time[2],
+						125L,
+						"5520b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
-		sourceMap.put( sourceList.get( 5 ), new FileAttributes(
-				paths.get( 0 ).relativize( sourceList.get( 5 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"abb0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		sourceMap.put(
+				sourceList.get( 5 ), new FileAttributes(
+						paths.get( 0 ).relativize( sourceList.get( 5 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"abb0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
 		// Destination files to delete during backup
-		destMap.put( destList.get( 0 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 3 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		destMap.put(
+				destList.get( 0 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 3 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"1a60b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
-		destMap.put( destList.get( 1 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 6 ) ),
-				fileTimeToString( time[1] ), time[2],
-				fileTimeToString( time[3] ), time[3],
-				12L,
-				"ccc0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		destMap.put(
+				destList.get( 1 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 6 ) ),
+						fileTimeToString( time[1] ), time[2],
+						fileTimeToString( time[3] ), time[3],
+						12L,
+						"ccc0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 
-		destMap.put( destList.get( 2 ), new FileAttributes(
-				paths.get( 1 ).relativize( destList.get( 7 ) ),
-				fileTimeToString( time[3] ), time[3],
-				fileTimeToString( time[4] ), time[3],
-				12L,
-				"ccc0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2" ) );
+		destMap.put(
+				destList.get( 2 ), new FileAttributes(
+						paths.get( 1 ).relativize( destList.get( 7 ) ),
+						fileTimeToString( time[3] ), time[3],
+						fileTimeToString( time[4] ), time[3],
+						12L,
+						"ccc0b9cd4c7355dc427a8f622961fa971d9401e0626e447352d701f1671423f2"
+				)
+		);
 	}
 }

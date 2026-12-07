@@ -161,7 +161,5 @@ public class MatrixTerminalTheme implements AppTheme {
 	public String getName() { return "Matrix Terminal"; }
 
 	@Override
-	public String toString() {
-		return getName();
-	}
+	public String toString() { return getName(); }
 }

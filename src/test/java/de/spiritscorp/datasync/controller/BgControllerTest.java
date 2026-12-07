@@ -141,10 +141,7 @@ class BgControllerTest {
 	}
 
 	@BeforeAll
-	static void initToolkit() {
-		Platform.startup( () -> {
-		} );
-	}
+	static void initToolkit() { Platform.startup( () -> {} ); }
 
 	/**
 	 * Cleans up static mock registrations upon test completion.
@@ -178,8 +175,10 @@ class BgControllerTest {
 		final Long minimumCheckInterval = (Long) ReflectionSupport.invokeMethod( targetMethod, controller );
 
 		// Assumes BgTime.MIN_30.getCheckTime() maps to its respective time metrics
-		assertEquals( BgTime.MIN_30.getCheckTime(), minimumCheckInterval.longValue(),
-				"The internal interval resolver failed to identify the minimum interval configuration." );
+		assertEquals(
+				BgTime.MIN_30.getCheckTime(), minimumCheckInterval.longValue(),
+				"The internal interval resolver failed to identify the minimum interval configuration."
+		);
 	}
 
 	/**
@@ -204,7 +203,8 @@ class BgControllerTest {
 				any( Runnable.class ),
 				eq( BgController.INITIAL_DELAY ),
 				eq( time.getCheckTime() ), // tickInterval (calculatedTick * 1.0)
-				eq( TimeUnit.MILLISECONDS ) );
+				eq( TimeUnit.MILLISECONDS )
+		);
 	}
 
 	/**
@@ -229,7 +229,8 @@ class BgControllerTest {
 				any( Runnable.class ),
 				eq( BgController.BOOT_START_DELAY ),
 				eq( time.getCheckTime() ), // tickInterval (calculatedTick * 1.0)
-				eq( TimeUnit.MILLISECONDS ) );
+				eq( TimeUnit.MILLISECONDS )
+		);
 	}
 
 	/**
@@ -246,7 +247,8 @@ class BgControllerTest {
 
 		assertAll(
 				() -> verify( mockStage, times( 1 ) ).hide(),
-				() -> verify( spySystemTray, times( 1 ) ).add( mockTrayIcon ) );
+				() -> verify( spySystemTray, times( 1 ) ).add( mockTrayIcon )
+		);
 	}
 
 	/**
@@ -353,9 +355,9 @@ class BgControllerTest {
 
 		controller.startBgJob( false );
 
-		Platform.runLater( () -> {
-			controller.interruptBgJob( MainViewController.BG_TIMEOUT );
-		} );
+		Platform.runLater(
+				() -> controller.interruptBgJob( MainViewController.BG_TIMEOUT )
+		);
 
 		// Part 1: Verify window environment visibility is brought back immediately
 		verify( mockStage, timeout( 400 ).times( 1 ) ).show();
@@ -389,7 +391,8 @@ class BgControllerTest {
 					// Instantly teardown concurrent workers right after starting up
 					controller.requestApplicationShutdown();
 				}, "Concurrency pipeline threw an unexpected unhandled exception during immediate system cleanup." ),
-				() -> verify( mockViewController, times( 1 ) ).handleApplicationShutdown() );
+				() -> verify( mockViewController, times( 1 ) ).handleApplicationShutdown()
+		);
 	}
 
 	/**
@@ -422,7 +425,8 @@ class BgControllerTest {
 					() -> verify( disabledJobMIN30, never() ).setRunning( true ),
 					() -> verify( disabledJobHourly, never() ).setRunning( true ),
 					() -> verify( enabledJobMIN01, times( 1 ) ).setRunning( true ),
-					() -> verify( mockWorkerQueue, times( 1 ) ).execute( any( Runnable.class ) ) );
+					() -> verify( mockWorkerQueue, times( 1 ) ).execute( any( Runnable.class ) )
+			);
 		}
 	}
 
@@ -466,7 +470,8 @@ class BgControllerTest {
 				() -> verify( freshJobMin30, never() ).setRunning( true ),
 				() -> verify( freshJobHourly, never() ).setRunning( true ),
 				() -> verify( freshJobDaily, never() ).setRunning( true ),
-				() -> verify( mockWorkerQueue, times( 1 ) ).execute( any( Runnable.class ) ) );
+				() -> verify( mockWorkerQueue, times( 1 ) ).execute( any( Runnable.class ) )
+		);
 	}
 
 	/**
@@ -489,7 +494,8 @@ class BgControllerTest {
 				// Part 2: Verify the error fallback immediately forced the stage back to visible
 				() -> verify( mockStage, times( 1 ) ).show(),
 				// Part 3: Verify the scheduler registration was completely skipped due to the early return
-				() -> verify( mockScheduler, never() ).scheduleAtFixedRate( any( Runnable.class ), anyLong(), anyLong(), any( TimeUnit.class ) ) );
+				() -> verify( mockScheduler, never() ).scheduleAtFixedRate( any( Runnable.class ), anyLong(), anyLong(), any( TimeUnit.class ) )
+		);
 	}
 
 	/**

@@ -52,12 +52,7 @@ class FileVisit implements FileVisitor<Path> {
 
 	@Override
 	public FileVisitResult preVisitDirectory( final Path dir, final BasicFileAttributes attrs ) throws IOException {
-		if( dir != null ) {
-			if( dir.endsWith( "$RECYCLE.BIN" ) ||
-					dir.endsWith( "Papierkorb" ) ||
-					attrs.isSymbolicLink() ||
-					attrs.isOther() ) { return FileVisitResult.SKIP_SUBTREE; }
-		}
+		if( dir != null && dir.endsWith( "$RECYCLE.BIN" ) || dir.endsWith( "Papierkorb" ) || attrs.isSymbolicLink() || attrs.isOther() ) return FileVisitResult.SKIP_SUBTREE;
 		return FileVisitResult.CONTINUE;
 	}
 
@@ -78,8 +73,6 @@ class FileVisit implements FileVisitor<Path> {
 	}
 
 	@Override
-	public FileVisitResult postVisitDirectory( final Path dir, final IOException exc ) throws IOException {
-		return FileVisitResult.CONTINUE;
-	}
+	public FileVisitResult postVisitDirectory( final Path dir, final IOException exc ) throws IOException { return FileVisitResult.CONTINUE; }
 
 }

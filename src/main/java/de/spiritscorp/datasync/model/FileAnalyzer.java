@@ -210,8 +210,10 @@ class FileAnalyzer {
 				syncMaps( destMap, sourceMap, destValue, startSourcePath, syncMap );
 			}
 		}
-		Debug.printDebug( "[File Analyzer] Full copySourceHitList size: %d  && Full copyDestHitList size: %d  && Full delHitList size: %d",
-				copySourceHitList.size(), copyDestHitList.size(), delHitList.size() );
+		Debug.printDebug(
+				"[File Analyzer] Full copySourceHitList size: %d  && Full copyDestHitList size: %d  && Full delHitList size: %d",
+				copySourceHitList.size(), copyDestHitList.size(), delHitList.size()
+		);
 		return resultValue;
 	}
 
@@ -227,9 +229,7 @@ class FileAnalyzer {
 	private void equalsMap( final Map<Path, FileAttributes> iterateMap, final Map<Path, FileAttributes> fullMap, final Set<Path> hitList ) {
 		for( final Map.Entry<Path, FileAttributes> entry : iterateMap.entrySet() ) {
 			if( Thread.currentThread().isInterrupted() ) return;
-			if( fullMap.containsValue( entry.getValue() ) ) {
-				hitList.add( entry.getKey() );
-			}
+			if( fullMap.containsValue( entry.getValue() ) ) hitList.add( entry.getKey() );
 		}
 	}
 
@@ -299,9 +299,7 @@ class FileAnalyzer {
 			 * File exists in source and destination.
 			 * -----------------------------------------------------------------
 			 */
-			if( sourceAttributes.equals( destAttributes ) ) {
-				continue;
-			}
+			if( sourceAttributes.equals( destAttributes ) ) continue;
 
 			/*
 			 * -----------------------------------------------------------------

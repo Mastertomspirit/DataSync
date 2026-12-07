@@ -52,9 +52,7 @@ public enum ScanType {
 	 *
 	 * @param description the localized, human-readable description of the scanning strategy
 	 */
-	ScanType( final String description ) {
-		this.description = description;
-	}
+	ScanType( final String description ) { this.description = description; }
 
 	/**
 	 * Extracts and retrieves the localized descriptions of all available scanning modes.

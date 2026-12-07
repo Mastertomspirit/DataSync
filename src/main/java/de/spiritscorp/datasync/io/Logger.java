@@ -68,7 +68,9 @@ public class Logger {
 				PreferenceManager.getInstance().getLogPath(),
 				new Logrotater(
 						10_485_760L, // 10 MB
-						5 ) );
+						5
+				)
+		);
 	}
 
 	/**
@@ -125,10 +127,7 @@ public class Logger {
 		try {
 			if( logCache.isEmpty() ) { return; }
 
-			try( BufferedWriter writer = Files.newBufferedWriter(
-					baseLogPath,
-					StandardOpenOption.CREATE,
-					StandardOpenOption.APPEND ) ) {
+			try( BufferedWriter writer = Files.newBufferedWriter( baseLogPath, StandardOpenOption.CREATE, StandardOpenOption.APPEND ) ) {
 
 				for( final JsonArray logEntry : logCache ) {
 					writer.write( logEntry.toString() );

@@ -122,9 +122,7 @@ class BgModelIT { // NOPMD
 				Files.delete( dirs.get( i ) );
 			}
 		}
-		if( mockedDebug != null ) {
-			mockedDebug.close();
-		}
+		if( mockedDebug != null ) mockedDebug.close();
 	}
 
 	/**
@@ -165,7 +163,8 @@ class BgModelIT { // NOPMD
 					}
 				},
 				() -> assertEquals( 0, sourceList.size(), "Liste ist nicht leer" ),
-				() -> assertEquals( 0, destList.size(), "Liste ist nicht leer" ) );
+				() -> assertEquals( 0, destList.size(), "Liste ist nicht leer" )
+		);
 	}
 
 	/**
@@ -209,7 +208,8 @@ class BgModelIT { // NOPMD
 					}
 				},
 				() -> assertEquals( 0, sourceList.size(), "Liste ist nicht leer" ),
-				() -> assertEquals( 0, destList.size(), "Liste ist nicht leer" ) );
+				() -> assertEquals( 0, destList.size(), "Liste ist nicht leer" )
+		);
 	}
 
 	/**
@@ -251,6 +251,7 @@ class BgModelIT { // NOPMD
 					}
 				},
 				() -> assertEquals( 0, sourceList.size(), "Liste ist nicht leer" ),
-				() -> assertEquals( 0, destList.size(), "Liste ist nicht leer" ) );
+				() -> assertEquals( 0, destList.size(), "Liste ist nicht leer" )
+		);
 	}
 }

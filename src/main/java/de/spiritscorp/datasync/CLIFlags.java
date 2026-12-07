@@ -102,14 +102,10 @@ public enum CLIFlags {
 	/**
 	 * Checks for a standard, exact command-line switch match.
 	 */
-	private boolean isExactMatch( final String arg ) {
-		return longFlag.equals( arg ) || shortFlag.equals( arg );
-	}
+	private boolean isExactMatch( final String arg ) { return longFlag.equals( arg ) || shortFlag.equals( arg ); }
 
 	/**
 	 * Checks for prefix-based argument structures (specifically restricted to the configuration directory path).
 	 */
-	private boolean isPrefixMatch( final String arg ) {
-		return this == CONFIG_DIR && ( arg.startsWith( longFlag ) || arg.startsWith( shortFlag ) );
-	}
+	private boolean isPrefixMatch( final String arg ) { return this == CONFIG_DIR && ( arg.startsWith( longFlag ) || arg.startsWith( shortFlag ) ); }
 }

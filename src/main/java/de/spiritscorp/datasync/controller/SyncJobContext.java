@@ -88,9 +88,7 @@ public class SyncJobContext {
 				try {
 					// Gracefully await the thread to flush buffers and exit its iteration loops
 					activeWorkerThread.join( timeoutMs );
-					if( activeWorkerThread.isAlive() ) {
-						Debug.printDebug( "[Warn] Warning: Worker thread for job '%s' breached timeout matrix.", getJobName() );
-					}
+					if( activeWorkerThread.isAlive() ) Debug.printDebug( "[Warn] Warning: Worker thread for job '%s' breached timeout matrix.", getJobName() );
 				}catch( InterruptedException _ ) {
 					Debug.printDebug( "[Info] Thread joining sequence was interrupted for job: %s", getJobName() );
 					Thread.currentThread().interrupt();
@@ -133,29 +131,19 @@ public class SyncJobContext {
 		}
 	}
 
-	public void appendLog( final String line ) {
-		this.logOutput.set( this.logOutput.get() + line + System.lineSeparator() );
-	}
+	public void appendLog( final String line ) { this.logOutput.set( this.logOutput.get() + line + System.lineSeparator() ); }
 
-	void clearLog() {
-		this.logOutput.set( "" );
-	}
+	void clearLog() { this.logOutput.set( "" ); }
 
 	public String getJobName() { return jobName.get(); }
 
-	void setJobName( final String newTaskName ) {
-		this.jobName.set( newTaskName );
-	}
+	void setJobName( final String newTaskName ) { this.jobName.set( newTaskName ); }
 
-	public ReadOnlyStringProperty jobNameProperty() {
-		return jobName;
-	}
+	public ReadOnlyStringProperty jobNameProperty() { return jobName; }
 
 	public boolean isRunning() { return running.get(); }
 
-	public ReadOnlyBooleanProperty runningProperty() {
-		return running;
-	}
+	public ReadOnlyBooleanProperty runningProperty() { return running; }
 
 	void setRunning( final boolean value ) {
 		if( Platform.isFxApplicationThread() ) {
@@ -167,29 +155,19 @@ public class SyncJobContext {
 
 	public String getStatusMessage() { return statusMessage.get(); }
 
-	public ReadOnlyStringProperty statusMessageProperty() {
-		return statusMessage;
-	}
+	public ReadOnlyStringProperty statusMessageProperty() { return statusMessage; }
 
-	public void setStatusMessage( final String message ) {
-		this.statusMessage.set( message );
-	}
+	public void setStatusMessage( final String message ) { this.statusMessage.set( message ); }
 
 	public String getLogOutput() { return logOutput.get(); }
 
-	public ReadOnlyStringProperty logOutputProperty() {
-		return logOutput;
-	}
+	public ReadOnlyStringProperty logOutputProperty() { return logOutput; }
 
 	public ScanType getSelectedMode() { return ScanType.get( selectedMode.get() ); }
 
-	public StringProperty selectedModeProperty() {
-		return selectedMode;
-	}
+	public StringProperty selectedModeProperty() { return selectedMode; }
 
-	public void setSelectedMode( final String mode ) {
-		this.selectedMode.set( mode );
-	}
+	public void setSelectedMode( final String mode ) { this.selectedMode.set( mode ); }
 
 	public Preference getPreference() { return taskPreference; }
 
@@ -214,31 +192,19 @@ public class SyncJobContext {
 			this.path.set( path.toString() );
 		}
 
-		public ReadOnlyBooleanProperty selectedProperty() {
-			return selected;
-		}
+		public ReadOnlyBooleanProperty selectedProperty() { return selected; }
 
 		public boolean isSelected() { return selected.get(); }
 
-		public void setSelected( final boolean val ) {
-			this.selected.set( val );
-		}
+		public void setSelected( final boolean val ) { this.selected.set( val ); }
 
-		public ReadOnlyStringProperty fileNameProperty() {
-			return fileName;
-		}
+		public ReadOnlyStringProperty fileNameProperty() { return fileName; }
 
-		public ReadOnlyStringProperty sizeProperty() {
-			return size;
-		}
+		public ReadOnlyStringProperty sizeProperty() { return size; }
 
-		public ReadOnlyStringProperty hashProperty() {
-			return hash;
-		}
+		public ReadOnlyStringProperty hashProperty() { return hash; }
 
-		public ReadOnlyStringProperty pathProperty() {
-			return path;
-		}
+		public ReadOnlyStringProperty pathProperty() { return path; }
 
 		public Path getFileSystemPath() { return fileSystemPath; }
 	}

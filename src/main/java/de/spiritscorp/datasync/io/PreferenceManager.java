@@ -95,8 +95,7 @@ public final class PreferenceManager {
 	private int maxLogCount = 5;
 
 	/** Enforces non-instantiability outside the Singleton lifecycle context. */
-	private PreferenceManager() {
-	}
+	private PreferenceManager() {}
 
 	/**
 	 * Gets the global Singleton instance.
@@ -328,9 +327,7 @@ public final class PreferenceManager {
 		try {
 			if( profileLock.tryLock( LOCK_TIME, TimeUnit.SECONDS ) ) {
 				try {
-					if( !Files.exists( rootPath ) ) {
-						Files.createDirectories( rootPath );
-					}
+					if( !Files.exists( rootPath ) ) Files.createDirectories( rootPath );
 
 					final JsonObjectBuilder rootBuilder = Json.createObjectBuilder();
 
@@ -398,15 +395,11 @@ public final class PreferenceManager {
 			if( rootObj.isEmpty() ) return false;
 
 			// Extract global runtime parameters
-			if( !extractGlobal( rootObj ) ) {
-				Debug.printDebug( "[Pref Manager Warn] load globals incompleted" );
-			}
+			if( !extractGlobal( rootObj ) ) Debug.printDebug( "[Pref Manager Warn] load globals incompleted" );
 			loadedProfiles.clear();
 
 			// Extract distinct automation tasks profiles
-			if( !extractProfiles( rootObj ) ) {
-				Debug.printDebug( "[Pref Manager Warn] load profiles incompleted" );
-			}
+			if( !extractProfiles( rootObj ) ) { Debug.printDebug( "[Pref Manager Warn] load profiles incompleted" ); }
 			return true;
 		}catch( final JsonParsingException | ClassCastException | IOException exception ) {
 			Debug.printDebug( "[Error] Critical: Failed to load profiles. Reason: %s", exception.getMessage() );

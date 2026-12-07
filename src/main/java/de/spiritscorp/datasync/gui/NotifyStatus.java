@@ -27,9 +27,7 @@ public enum NotifyStatus {
 
 	private final String cssClass;
 
-	NotifyStatus( final String cssClass ) {
-		this.cssClass = cssClass;
-	}
+	NotifyStatus( final String cssClass ) { this.cssClass = cssClass; }
 
 	String getCssClass() { return cssClass; }
 }

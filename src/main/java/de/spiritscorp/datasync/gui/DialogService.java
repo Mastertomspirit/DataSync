@@ -56,9 +56,7 @@ public class DialogService {
 	 * @param stage The parent stage container, must not be null
 	 * @throws NoSuchElementException if the provided stage is null
 	 */
-	public DialogService( final Stage stage ) {
-		this.stage = Optional.ofNullable( stage ).orElseThrow();
-	}
+	public DialogService( final Stage stage ) { this.stage = Optional.ofNullable( stage ).orElseThrow(); }
 
 	/**
 	 * Displays a modal confirmation dialog requesting an OK or Cancel decision from the user.
@@ -69,9 +67,7 @@ public class DialogService {
 	 * @param content The message body containing instructions or questions
 	 * @return true if the user confirmed via OK, false if canceled, dismissed, or closed
 	 */
-	public boolean promptOkChancel( final String title, final String header, final String content ) {
-		return promptConfirmation( title, header, content, true );
-	}
+	public boolean promptOkChancel( final String title, final String header, final String content ) { return promptConfirmation( title, header, content, true ); }
 
 	/**
 	 * Displays a modal confirmation dialog requesting a Yes or No decision from the user. Automatically handles cross-thread invocations without throwing structural exceptions.
@@ -81,9 +77,7 @@ public class DialogService {
 	 * @param content The message body containing instructions or questions
 	 * @return true if the user confirmed via YES, false if denied, dismissed, or closed
 	 */
-	public boolean promptYesNo( final String title, final String header, final String content ) {
-		return promptConfirmation( title, header, content, false );
-	}
+	public boolean promptYesNo( final String title, final String header, final String content ) { return promptConfirmation( title, header, content, false ); }
 
 	/**
 	 * Dispatches a modal text input dialog to capture a textual response from the user.

@@ -155,7 +155,5 @@ public class NordicLightTheme implements AppTheme {
 	public String getName() { return "Nordic Light"; }
 
 	@Override
-	public String toString() {
-		return getName();
-	}
+	public String toString() { return getName(); }
 }

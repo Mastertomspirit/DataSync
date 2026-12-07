@@ -94,9 +94,7 @@ class ModelTest {
 				}
 			}
 		}
-		if( mockDebug != null ) {
-			mockDebug.close();
-		}
+		if( mockDebug != null ) mockDebug.close();
 	}
 
 	/**
@@ -132,7 +130,8 @@ class ModelTest {
 				() -> assertEquals( 2, listSource.size(), "source Ordner, anzahl passt nicht" ),
 				() -> assertEquals( 2, listDest.size(), "dest Ordner, anzahl passt nicht" ),
 				() -> assertTrue( listDest.contains( destFiles[0].getFileName() ), "FileName passt nicht überein" ),
-				() -> assertTrue( listDest.contains( destFiles[1].getFileName() ), "FileName passt nicht überein" ) );
+				() -> assertTrue( listDest.contains( destFiles[1].getFileName() ), "FileName passt nicht überein" )
+		);
 	}
 
 	/**

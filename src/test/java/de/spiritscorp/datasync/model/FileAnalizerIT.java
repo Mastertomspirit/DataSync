@@ -134,11 +134,7 @@ class FileAnalizerIT {
 	 * @throws Exception if teardown fails
 	 */
 	@AfterEach
-	void tearDown() throws Exception {
-		if( mockDebug != null ) {
-			mockDebug.close();
-		}
-	}
+	void tearDown() throws Exception { if( mockDebug != null ) mockDebug.close(); }
 
 	/**
 	 * Tests the findDuplicates method to ensure correct identification of
@@ -168,8 +164,12 @@ class FileAnalizerIT {
 
 		// Verify: Count matches
 		final Path[] expectedDuplicates = helper.getDuplicates();
-		assertions.add( () -> assertEquals( expectedDuplicates.length, duplicateMap.size(), "Duplicate file count does not match expected value. "
-				+ "Expected: " + expectedDuplicates.length + ", Got: " + duplicateMap.size() ) );
+		assertions.add(
+				() -> assertEquals(
+						expectedDuplicates.length, duplicateMap.size(), "Duplicate file count does not match expected value. "
+								+ "Expected: " + expectedDuplicates.length + ", Got: " + duplicateMap.size()
+				)
+		);
 
 		// Verify: All expected duplicates are found
 		for( final Path path : expectedDuplicates ) {
@@ -296,7 +296,8 @@ class FileAnalizerIT {
 			final FileAttributes actual = actualCopyDest.get( entry.getKey() );
 			assertions.add( () -> assertNotNull( actual, "Expected file to copy from destination not found: " + entry.getValue().getRelativeFilePath() ) );
 			assertions.add(
-					() -> assertEquals( entry.getValue(), actual, "File attributes do not match for: " + entry.getValue().getRelativeFilePath() + " -> destination copy list is not as expected" ) );
+					() -> assertEquals( entry.getValue(), actual, "File attributes do not match for: " + entry.getValue().getRelativeFilePath() + " -> destination copy list is not as expected" )
+			);
 			actualCopyDest.remove( entry.getKey() );
 		}
 
@@ -361,13 +362,15 @@ class FileAnalizerIT {
 				sourceMap, destMap,
 				testPath.resolve( "source" ),
 				testPath.resolve( "dest" ),
-				syncMap );
+				syncMap
+		);
 
 		// Verify: All result maps are empty
 		assertAll(
 				() -> assertTrue( result.get( 0 ).isEmpty(), "Source copy list should be empty when source map is empty" ),
 				() -> assertTrue( result.get( 1 ).isEmpty(), "Destination copy list should be empty when destination map is empty" ),
-				() -> assertTrue( result.get( 2 ).isEmpty(), "Delete list should be empty when both maps are empty" ) );
+				() -> assertTrue( result.get( 2 ).isEmpty(), "Delete list should be empty when both maps are empty" )
+		);
 	}
 
 	/**
@@ -395,13 +398,21 @@ class FileAnalizerIT {
 
 		final List<Map<Path, FileAttributes>> result = fileAnalyzer.getSyncFiles( sourceMap, destMap, testPath.resolve( "source" ), testPath.resolve( "dest" ), syncMap );
 
-		assertAll( "Test empty sync list -- source is newer",
+		assertAll(
+				"Test empty sync list -- source is newer",
 				() -> assertFalse( result.get( 0 ).isEmpty(), "Source copy list should not be empty" ),
-				() -> assertTrue( result.get( 0 ).containsKey( targetPath ), () -> String.format(
-						"Expected source file to be copied to destination.%nMissing Key:   %s%nActual Keys:    %s", targetPath, Arrays.toString( result.get( 0 ).keySet().toArray() ) ) ),
-				() -> assertTrue( result.get( 1 ).isEmpty(), () -> String.format(
-						"Expected source file to be copied to destination.%nMissing Key:   %s%nActual Keys:    %s", targetPath, Arrays.toString( result.get( 1 ).keySet().toArray() ) ) ),
-				() -> assertTrue( result.get( 2 ).isEmpty(), "Delete list should be empty" ) );
+				() -> assertTrue(
+						result.get( 0 ).containsKey( targetPath ), () -> String.format(
+								"Expected source file to be copied to destination.%nMissing Key:   %s%nActual Keys:    %s", targetPath, Arrays.toString( result.get( 0 ).keySet().toArray() )
+						)
+				),
+				() -> assertTrue(
+						result.get( 1 ).isEmpty(), () -> String.format(
+								"Expected source file to be copied to destination.%nMissing Key:   %s%nActual Keys:    %s", targetPath, Arrays.toString( result.get( 1 ).keySet().toArray() )
+						)
+				),
+				() -> assertTrue( result.get( 2 ).isEmpty(), "Delete list should be empty" )
+		);
 	}
 
 	/**
@@ -429,13 +440,21 @@ class FileAnalizerIT {
 
 		final List<Map<Path, FileAttributes>> result = fileAnalyzer.getSyncFiles( sourceMap, destMap, testPath.resolve( "source" ), testPath.resolve( "dest" ), syncMap );
 
-		assertAll( "Test empty sync list -- dest is newer",
+		assertAll(
+				"Test empty sync list -- dest is newer",
 				() -> assertFalse( result.get( 1 ).isEmpty(), "Dest copy list should not be empty" ),
-				() -> assertTrue( result.get( 1 ).containsKey( testPath.resolve( "dest" ).resolve( rel ) ), () -> String.format(
-						"Expected destination file to be copied to source%nMissing Key:   %s%nActual Keys:    %s", targetPath, Arrays.toString( result.get( 1 ).keySet().toArray() ) ) ),
-				() -> assertTrue( result.get( 0 ).isEmpty(), () -> String.format(
-						"Expected destination file to be copied to source.%nMissing Key:   %s%nActual Keys:    %s", targetPath, Arrays.toString( result.get( 0 ).keySet().toArray() ) ) ),
-				() -> assertTrue( result.get( 2 ).isEmpty(), "Delete list should be empty" ) );
+				() -> assertTrue(
+						result.get( 1 ).containsKey( testPath.resolve( "dest" ).resolve( rel ) ), () -> String.format(
+								"Expected destination file to be copied to source%nMissing Key:   %s%nActual Keys:    %s", targetPath, Arrays.toString( result.get( 1 ).keySet().toArray() )
+						)
+				),
+				() -> assertTrue(
+						result.get( 0 ).isEmpty(), () -> String.format(
+								"Expected destination file to be copied to source.%nMissing Key:   %s%nActual Keys:    %s", targetPath, Arrays.toString( result.get( 0 ).keySet().toArray() )
+						)
+				),
+				() -> assertTrue( result.get( 2 ).isEmpty(), "Delete list should be empty" )
+		);
 	}
 
 	/**
@@ -462,12 +481,23 @@ class FileAnalizerIT {
 
 		final List<Map<Path, FileAttributes>> result = fileAnalyzer.getSyncFiles( sourceMap, destMap, testPath.resolve( "source" ), testPath.resolve( "dest" ), syncMap );
 
-		assertAll( "Test empty sync list -- identical files",
-				() -> assertTrue( result.get( 0 ).isEmpty(), () -> String.format(
-						"Source copy list should be empty.%nActual Keys:    %s", Arrays.toString( result.get( 0 ).keySet().toArray() ) ) ),
-				() -> assertTrue( result.get( 1 ).isEmpty(), () -> String.format(
-						"Dest copy list should be empty.%nActual Keys:    %s", Arrays.toString( result.get( 1 ).keySet().toArray() ) ) ),
-				() -> assertTrue( result.get( 2 ).isEmpty(), () -> String.format(
-						"Del hit list should be empty.%nActual Keys:    %s", Arrays.toString( result.get( 2 ).keySet().toArray() ) ) ) );
+		assertAll(
+				"Test empty sync list -- identical files",
+				() -> assertTrue(
+						result.get( 0 ).isEmpty(), () -> String.format(
+								"Source copy list should be empty.%nActual Keys:    %s", Arrays.toString( result.get( 0 ).keySet().toArray() )
+						)
+				),
+				() -> assertTrue(
+						result.get( 1 ).isEmpty(), () -> String.format(
+								"Dest copy list should be empty.%nActual Keys:    %s", Arrays.toString( result.get( 1 ).keySet().toArray() )
+						)
+				),
+				() -> assertTrue(
+						result.get( 2 ).isEmpty(), () -> String.format(
+								"Del hit list should be empty.%nActual Keys:    %s", Arrays.toString( result.get( 2 ).keySet().toArray() )
+						)
+				)
+		);
 	}
 }

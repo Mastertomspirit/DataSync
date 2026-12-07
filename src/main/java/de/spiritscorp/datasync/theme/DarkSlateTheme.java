@@ -154,9 +154,7 @@ public class DarkSlateTheme implements AppTheme {
 	}
 
 	@Override
-	public String toString() {
-		return getName();
-	}
+	public String toString() { return getName(); }
 
 	@Override
 	public String getName() { return "Dark Slate"; }

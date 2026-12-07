@@ -114,14 +114,10 @@ class ContextPathRenderer {
 		// Evaluate source component requirements
 		if( ScanType.SYNCHRONIZE == type ) {
 			pathsGrid.add( getSourceBox( pref, primaryStage ), 0, 0, 2, 1 );
-		}else if( ScanType.FLAT_SCAN == type || ScanType.DEEP_SCAN == type || ScanType.DUBLICATE_SCAN == type ) {
-			pathsGrid.add( getSourceList( type, pref, primaryStage ), 0, 0, 2, 1 );
-		}
+		}else if( ScanType.FLAT_SCAN == type || ScanType.DEEP_SCAN == type || ScanType.DUBLICATE_SCAN == type ) pathsGrid.add( getSourceList( type, pref, primaryStage ), 0, 0, 2, 1 );
 
 		// Evaluate destination component requirements
-		if( ScanType.FLAT_SCAN == type || ScanType.DEEP_SCAN == type || ScanType.SYNCHRONIZE == type ) {
-			pathsGrid.add( getDestBox( pref, primaryStage ), 0, 1, 2, 1 );
-		}
+		if( ScanType.FLAT_SCAN == type || ScanType.DEEP_SCAN == type || ScanType.SYNCHRONIZE == type ) pathsGrid.add( getDestBox( pref, primaryStage ), 0, 1, 2, 1 );
 
 		container.getChildren().add( pathsGrid );
 	}
@@ -263,7 +259,5 @@ class ContextPathRenderer {
 	 * @param paths The list of recorded historical directory path variables available for extraction
 	 * @return A valid {@link File} instance referencing either the last list entry or the fallback default root
 	 */
-	private File getInitialPath( final List<Path> paths ) {
-		return ( paths != null && !paths.isEmpty() ) ? paths.get( paths.size() - 1 ).toFile() : DEFAULT_PATH.toFile();
-	}
+	private File getInitialPath( final List<Path> paths ) { return ( paths != null && !paths.isEmpty() ) ? paths.get( paths.size() - 1 ).toFile() : DEFAULT_PATH.toFile(); }
 }

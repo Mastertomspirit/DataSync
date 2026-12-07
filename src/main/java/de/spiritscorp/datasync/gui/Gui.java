@@ -67,7 +67,8 @@ public class Gui extends Application {
 	private final ObservableList<AppTheme> availableThemes = FXCollections.observableArrayList(
 			new DarkSlateTheme(),
 			new MatrixTerminalTheme(),
-			new NordicLightTheme() );
+			new NordicLightTheme()
+	);
 	private AppTheme currentTheme = availableThemes.getFirst();
 
 	private Scene mainScene;
@@ -123,9 +124,7 @@ public class Gui extends Application {
 			this.currentTheme = availableThemes.get( 0 );
 		}else if( theme instanceof MatrixTerminalTheme ) {
 			this.currentTheme = availableThemes.get( 1 );
-		}else if( theme instanceof NordicLightTheme ) {
-			this.currentTheme = availableThemes.get( 2 );
-		}
+		}else if( theme instanceof NordicLightTheme ) this.currentTheme = availableThemes.get( 2 );
 		prefMan.setTheme( currentTheme );
 
 		primaryStage.setTitle( "DataSync Advanced Management Platform" );
@@ -143,9 +142,7 @@ public class Gui extends Application {
 		mainLayout.setCenter( workspaceView );
 
 		mainScene = new Scene( mainLayout, 1350, 800 );
-		if( !getJobList().isEmpty() ) {
-			sidebarView.getSidebarListView().getSelectionModel().select( 0 );
-		}
+		if( !getJobList().isEmpty() ) sidebarView.getSidebarListView().getSelectionModel().select( 0 );
 		currentTheme.apply( mainScene );
 
 		primaryStage.setScene( mainScene );
@@ -208,9 +205,7 @@ public class Gui extends Application {
 	 * @param durationSec  The visibility lifespan of the message in seconds.
 	 */
 	public void showStatusNotification( final String message, final NotifyStatus notifyStatus, final int durationSec ) {
-		if( workspaceView != null ) {
-			workspaceView.displayTemporaryStatus( message, notifyStatus, durationSec );
-		}
+		if( workspaceView != null ) workspaceView.displayTemporaryStatus( message, notifyStatus, durationSec );
 	}
 
 	/**
@@ -273,7 +268,8 @@ public class Gui extends Application {
 						the Free Software Foundation; either version 3 of the License.
 
 						This program is distributed in the hope that it will be useful, without any warranty.
-						""" );
+						"""
+		);
 		legalText.setEditable( false );
 		legalText.setPrefHeight( 150 );
 		legalText.getStyleClass().addAll( "legalText" );

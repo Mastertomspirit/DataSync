@@ -90,24 +90,29 @@ class FileScanTest {
 				() -> {
 					new FileScan( path.resolve( file ), path, map, ScanType.FLAT_SCAN, bfa );
 					for( final Map.Entry<Path, FileAttributes> entry : map.entrySet() ) {
-						assertAll( "with flat scan",
+						assertAll(
+								"with flat scan",
 								() -> assertEquals( path.resolve( file ), entry.getKey(), "Map Key / Pfad falsch!!" ),
 								() -> assertEquals( size, entry.getValue().getSize(), "File Size passt nicht" ),
 								() -> assertEquals( helper.fileTimeToString( modTime ), entry.getValue().getModTimeString(), "ModifiedTime passt nicht" ),
 								() -> assertEquals( file, entry.getValue().getRelativeFilePath(), "RelativePath passt nicht" ),
-								() -> assertNull( entry.getValue().getFileHash(), "FileHash falscher Wert" ) );
+								() -> assertNull( entry.getValue().getFileHash(), "FileHash falscher Wert" )
+						);
 					}
 				},
 				() -> {
 					new FileScan( path.resolve( file ), path, map, ScanType.DEEP_SCAN, bfa );
 					for( final Map.Entry<Path, FileAttributes> entry : map.entrySet() ) {
-						assertAll( "with deep scan",
+						assertAll(
+								"with deep scan",
 								() -> assertEquals( path.resolve( file ), entry.getKey(), "Map Key / Pfad falsch!!" ),
 								() -> assertEquals( size, entry.getValue().getSize(), "File Size passt nicht" ),
 								() -> assertEquals( helper.fileTimeToString( modTime ), entry.getValue().getModTimeString(), "ModifiedTime passt nicht" ),
 								() -> assertEquals( file, entry.getValue().getRelativeFilePath(), "RelativePath passt nicht" ),
-								() -> assertEquals( fileHash, entry.getValue().getFileHash(), "FileHash falscher Wert" ) );
+								() -> assertEquals( fileHash, entry.getValue().getFileHash(), "FileHash falscher Wert" )
+						);
 					}
-				} );
+				}
+		);
 	}
 }

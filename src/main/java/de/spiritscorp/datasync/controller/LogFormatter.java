@@ -136,26 +136,18 @@ class LogFormatter {
 
 		if( scanType == ScanType.SYNCHRONIZE ) {
 			stringBuilder.append( scanFinish ).append( "Zu kopieren in das Sourceverzeichnis:\n" ).append( tableSep );
-			if( sourceMap != null ) {
-				buildEntries( stringBuilder, sourceMap, DEFAULT_LOG_DISPLAY_LIMIT );
-			}
+			if( sourceMap != null ) { buildEntries( stringBuilder, sourceMap, DEFAULT_LOG_DISPLAY_LIMIT ); }
 			stringBuilder.append( line ).append( "Zu kopieren in das Zielverzeichnis:\n" ).append( tableSep );
-			if( destMap != null ) {
-				buildEntries( stringBuilder, destMap, DEFAULT_LOG_DISPLAY_LIMIT );
-			}
+			if( destMap != null ) { buildEntries( stringBuilder, destMap, DEFAULT_LOG_DISPLAY_LIMIT ); }
 			if( failMap != null && !failMap.isEmpty() ) {
 				stringBuilder.append( line ).append( "Zu löschende Dateien:\n" ).append( tableSep );
 				buildEntries( stringBuilder, failMap, DEFAULT_LOG_DISPLAY_LIMIT );
 			}
 		}else {
 			stringBuilder.append( scanFinish ).append( "Zu kopierende Dateien:\n" ).append( tableSep );
-			if( sourceMap != null ) {
-				buildEntries( stringBuilder, sourceMap, DEFAULT_LOG_DISPLAY_LIMIT );
-			}
+			if( sourceMap != null ) { buildEntries( stringBuilder, sourceMap, DEFAULT_LOG_DISPLAY_LIMIT ); }
 			stringBuilder.append( line ).append( "Zu löschende Dateien:\n" ).append( tableSep );
-			if( destMap != null ) {
-				buildEntries( stringBuilder, destMap, DEFAULT_LOG_DISPLAY_LIMIT );
-			}
+			if( destMap != null ) { buildEntries( stringBuilder, destMap, DEFAULT_LOG_DISPLAY_LIMIT ); }
 			if( failMap != null && !failMap.isEmpty() ) {
 				stringBuilder.append( line ).append( "Fehlerhafter Zugriff:\n" ).append( tableSep );
 				buildEntries( stringBuilder, failMap, DEFAULT_LOG_DISPLAY_LIMIT );
@@ -187,9 +179,7 @@ class LogFormatter {
 					.append( '\n' );
 
 			index++;
-			if( index > ( displayLimit / DISPLAY_LIMIT_HALF_DIVIDER ) ) {
-				break;
-			}
+			if( index > ( displayLimit / DISPLAY_LIMIT_HALF_DIVIDER ) ) { break; }
 		}
 		return stringBuilder;
 	}

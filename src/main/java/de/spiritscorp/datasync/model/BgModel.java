@@ -155,19 +155,11 @@ public class BgModel {
 
 		final StringBuilder builder = new StringBuilder();
 
-		if( days > 0 ) {
-			builder.append( days ).append( "d " );
-		}
-		if( hours > 0 ) {
-			builder.append( hours ).append( "h " );
-		}
-		if( minutes > 0 ) {
-			builder.append( minutes ).append( "m " );
-		}
+		if( days > 0 ) builder.append( days ).append( "d " );
+		if( hours > 0 ) builder.append( hours ).append( "h " );
+		if( minutes > 0 ) builder.append( minutes ).append( "m " );
 		// Seconds are always shown if there are no days/hours, or if there is a remaining second balance
-		if( seconds > 0 || builder.isEmpty() ) {
-			builder.append( seconds ).append( 's' );
-		}
+		if( seconds > 0 || builder.isEmpty() ) builder.append( seconds ).append( 's' );
 
 		return builder.toString().trim();
 	}

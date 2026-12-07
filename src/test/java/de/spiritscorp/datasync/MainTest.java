@@ -98,12 +98,8 @@ class MainTest {
 	 */
 	@AfterEach
 	void tearDown() {
-		if( mockPrefManager != null ) {
-			mockPrefManager.close();
-		}
-		if( mockDebug != null ) {
-			mockDebug.close();
-		}
+		if( mockPrefManager != null ) mockPrefManager.close();
+		if( mockDebug != null ) mockDebug.close();
 	}
 
 	/**
@@ -118,7 +114,8 @@ class MainTest {
 		Main.parseArguments( flag );
 		assertAll(
 				() -> assertTrue( Main.isFirstStart(), "Boot delay should be active" ),
-				() -> assertFalse( Main.isDebug(), "Debug mode should remain disabled" ) );
+				() -> assertFalse( Main.isDebug(), "Debug mode should remain disabled" )
+		);
 	}
 
 	/**
@@ -135,7 +132,8 @@ class MainTest {
 		assertAll(
 				() -> assertTrue( Main.isDebug(), "Debug mode should be active" ),
 				() -> assertFalse( Main.isFirstStart(), "Boot delay should remain disabled" ),
-				() -> mockDebug.verify( () -> Debug.printDebug( any(), any( Object[].class ) ), times( 2 ) ) );
+				() -> mockDebug.verify( () -> Debug.printDebug( any(), any( Object[].class ) ), times( 2 ) )
+		);
 	}
 
 	/**
@@ -153,7 +151,8 @@ class MainTest {
 		assertAll(
 				() -> assertTrue( Main.isDebug(), "Debug mode should be implicitly active" ),
 				() -> mockDebug.verify( Debug::setDebugToFile, times( 1 ) ),
-				() -> mockDebug.verify( () -> Debug.printDebug( any(), any( Object[].class ) ), times( 2 ) ) );
+				() -> mockDebug.verify( () -> Debug.printDebug( any(), any( Object[].class ) ), times( 2 ) )
+		);
 	}
 
 	/**
@@ -182,7 +181,8 @@ class MainTest {
 				Arguments.of( new String[] { "--config-dir=" + testPath }, testPath, "Long flag with equals" ),
 				Arguments.of( new String[] { "-c=" + testPath }, testPath, "Short flag with equals" ),
 				Arguments.of( new String[] { "--config-dir", testPath }, testPath, "Long flag with space lookahead" ),
-				Arguments.of( new String[] { "-c", testPath }, testPath, "Short flag with space lookahead" ) );
+				Arguments.of( new String[] { "-c", testPath }, testPath, "Short flag with space lookahead" )
+		);
 	}
 
 	/**
@@ -194,7 +194,8 @@ class MainTest {
 	void testConfigDirMissingValueAtArrayEnd() {
 		assertAll(
 				() -> assertDoesNotThrow( () -> Main.parseArguments( "-c" ) ),
-				() -> verify( mockInstance, times( 0 ) ).initGlobalRootConfigPath( any() ) );
+				() -> verify( mockInstance, times( 0 ) ).initGlobalRootConfigPath( any() )
+		);
 	}
 
 	/**
@@ -220,7 +221,8 @@ class MainTest {
 
 		assertAll(
 				() -> verify( mockInstance, times( 0 ) ).initGlobalRootConfigPath( any() ),
-				() -> assertTrue( Main.isDebug(), "Subsequent flag '--debug' should still be processed" ) );
+				() -> assertTrue( Main.isDebug(), "Subsequent flag '--debug' should still be processed" )
+		);
 	}
 
 	/**
@@ -235,7 +237,8 @@ class MainTest {
 		assertAll(
 				() -> assertTrue( Main.isFirstStart(), "Boot delay should be enabled" ),
 				() -> assertTrue( Main.isDebug(), "Debug logging should be enabled" ),
-				() -> verify( mockInstance, times( 1 ) ).initGlobalRootConfigPath( Path.of( "/custom/path" ) ) );
+				() -> verify( mockInstance, times( 1 ) ).initGlobalRootConfigPath( Path.of( "/custom/path" ) )
+		);
 	}
 
 	/**
@@ -250,7 +253,8 @@ class MainTest {
 		assertAll(
 				() -> assertDoesNotThrow( () -> Main.parseArguments( mixedArgs ) ),
 				() -> assertTrue( Main.isFirstStart(), "Valid subsequent flag '-b' should be honored" ),
-				() -> assertTrue( Main.isDebug(), "Valid subsequent flag '-d' should be honored" ) );
+				() -> assertTrue( Main.isDebug(), "Valid subsequent flag '-d' should be honored" )
+		);
 	}
 
 	/**
@@ -264,6 +268,7 @@ class MainTest {
 		assertAll(
 				() -> assertDoesNotThrow( () -> Main.parseArguments( "   ", "", null ), "Empty, blank or null should not throw an exception" ),
 				() -> assertFalse( Main.isDebug(), "Debug logging should be disabled" ),
-				() -> assertFalse( Main.isFirstStart(), "Boot delay should be disabled" ) );
+				() -> assertFalse( Main.isFirstStart(), "Boot delay should be disabled" )
+		);
 	}
 }

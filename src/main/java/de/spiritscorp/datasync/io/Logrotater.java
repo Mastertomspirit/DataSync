@@ -91,7 +91,5 @@ class Logrotater {
 	 * @param index       The history index marker
 	 * @return Path representing the target location of the historical log file
 	 */
-	private Path resolveBackupPath( final Path baseLogPath, final int index ) {
-		return baseLogPath.resolveSibling( baseLogPath.getFileName().toString() + "." + index );
-	}
+	private Path resolveBackupPath( final Path baseLogPath, final int index ) { return baseLogPath.resolveSibling( baseLogPath.getFileName().toString() + "." + index ); }
 }

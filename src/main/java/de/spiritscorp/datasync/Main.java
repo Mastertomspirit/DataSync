@@ -188,9 +188,7 @@ public final class Main { // NOPMD ShortClassName
 			configFolder = args[currentIndex + 1].trim();
 			folderJumpArg = true;
 		}
-		if( !configFolder.isBlank() ) {
-			manager.initGlobalRootConfigPath( Path.of( configFolder ) );
-		}
+		if( !configFolder.isBlank() ) manager.initGlobalRootConfigPath( Path.of( configFolder ) );
 	}
 
 	/**
@@ -199,9 +197,11 @@ public final class Main { // NOPMD ShortClassName
 	 * @param manager The preference manager instance.
 	 */
 	private static void initializeDebugDiagnostics( final Path configPath ) {
-		Debug.printDebugTimeless( "%nDEBUG BEGIN -> [%s]: %s",
+		Debug.printDebugTimeless(
+				"%nDEBUG BEGIN -> [%s]: %s",
 				System.getProperty( "app.instance.name", "Standard Instance" ),
-				LocalDateTime.now( ZoneId.systemDefault() ).format( DateTimeFormatter.ofLocalizedDateTime( FormatStyle.FULL, FormatStyle.SHORT ) ) );
+				LocalDateTime.now( ZoneId.systemDefault() ).format( DateTimeFormatter.ofLocalizedDateTime( FormatStyle.FULL, FormatStyle.SHORT ) )
+		);
 		Debug.printDebug( "[Info] Data Sync Application initialized. Beginning system initialization." );
 		Debug.printDebug( "[Setup] Set config root path -> %s", configPath.toString() );
 	}

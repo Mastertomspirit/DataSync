@@ -83,9 +83,7 @@ public final class FileAttributes implements Comparable<FileAttributes> {
 	 *         is less than, equal to, or greater than the specified object's size
 	 */
 	@Override
-	public int compareTo( final FileAttributes o ) {
-		return Long.compare( this.size, o.getSize() );
-	}
+	public int compareTo( final FileAttributes o ) { return Long.compare( this.size, o.getSize() ); }
 
 	@Override
 	public int hashCode() {

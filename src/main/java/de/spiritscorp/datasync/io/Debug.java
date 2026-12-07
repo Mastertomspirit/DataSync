@@ -71,8 +71,7 @@ public final class Debug {
 	private static boolean isInitialized;
 
 	/** Private constructor to prevent instantiation of this static utility class. */
-	private Debug() {
-	}
+	private Debug() {}
 
 	/**
 	 * Initializes the logging subsystem by executing log rotation on the provided paths.
@@ -103,9 +102,7 @@ public final class Debug {
 	 *               the extra arguments are ignored. The number of arguments is variable and may be zero. The maximum number of arguments is limited
 	 *               by the maximum dimension of a Java array as defined by The Java Virtual Machine Specification.
 	 */
-	public static void printDebug( final String format, final Object... args ) {
-		print( System.out, format, args );
-	}
+	public static void printDebug( final String format, final Object... args ) { print( System.out, format, args ); }
 
 	/**
 	 * Writes a formatted error message to the standard error stream (stderr).
@@ -116,9 +113,7 @@ public final class Debug {
 	 *               the extra arguments are ignored. The number of arguments is variable and may be zero. The maximum number of arguments is limited
 	 *               by the maximum dimension of a Java array as defined by The Java Virtual Machine Specification.
 	 */
-	public static void printError( final String format, final Object... args ) {
-		print( System.err, format, args );
-	}
+	public static void printError( final String format, final Object... args ) { print( System.err, format, args ); }
 
 	/**
 	 * Logs or prints detailed diagnostic information about a caught exception.
@@ -144,9 +139,7 @@ public final class Debug {
 	 */
 	public static void printException( final Class<?> clazz, final Exception exception ) {
 		printError( "Exception in Class: [%s]: Message -> %s", clazz.getName(), exception.getMessage() );
-		if( exception.getCause() != null ) {
-			printError( "  ↳ Cause: %s -> Message: %s", exception.getCause().getClass().getName(), exception.getCause().getMessage() );
-		}
+		if( exception.getCause() != null ) printError( "  ↳ Cause: %s -> Message: %s", exception.getCause().getClass().getName(), exception.getCause().getMessage() );
 		final StringWriter writer = new StringWriter();
 		exception.printStackTrace( new PrintWriter( writer ) );
 		printError( "Full Info:%n%s", writer.toString() );
@@ -183,21 +176,17 @@ public final class Debug {
 	public static void setDebugToFile() {
 		final Path debugPath = MANAGER.getDebugPath();
 		final Path errorPath = MANAGER.getErrorPath();
-		if( !isInitialized ) {
-			initDebugToFile( debugPath, errorPath );
-		}
+		if( !isInitialized ) initDebugToFile( debugPath, errorPath );
 		try {
 			if( !Files.exists( debugPath ) ) Files.createDirectories( debugPath.getParent() );
 			final PrintStream outStream = new PrintStream(
-					Files.newOutputStream(
-							debugPath,
-							StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.APPEND ),
-					true, StandardCharsets.UTF_8 );
+					Files.newOutputStream( debugPath, StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.APPEND ),
+					true, StandardCharsets.UTF_8
+			);
 			final PrintStream errStream = new PrintStream(
-					Files.newOutputStream(
-							errorPath,
-							StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.APPEND ),
-					true, StandardCharsets.UTF_8 );
+					Files.newOutputStream( errorPath, StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.APPEND ),
+					true, StandardCharsets.UTF_8
+			);
 			System.setOut( outStream );
 			System.setErr( errStream );
 

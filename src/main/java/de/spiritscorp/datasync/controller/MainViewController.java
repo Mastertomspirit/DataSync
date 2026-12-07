@@ -67,11 +67,7 @@ public class MainViewController implements ViewController {
 	 *
 	 * @param gui The primary user interface orchestration shell managing view states and layouts.
 	 */
-	public MainViewController( final Gui gui ) {
-		this(
-				gui,
-				new DialogService( gui.getWindowStage() ) );
-	}
+	public MainViewController( final Gui gui ) { this( gui, new DialogService( gui.getWindowStage() ) ); }
 
 	/**
 	 * Allocates a new controller instance tied directly to the display engine layer hook, bootstrapping the intermediate execution and configuration service layers.
@@ -84,7 +80,8 @@ public class MainViewController implements ViewController {
 				gui,
 				new SyncJobService( dialogService, new LogFormatter() ),
 				PreferenceManager.getInstance(),
-				dialogService );
+				dialogService
+		);
 		loadInitialJobList();
 	}
 
@@ -195,9 +192,7 @@ public class MainViewController implements ViewController {
 	}
 
 	@Override
-	public void deleteSelectedDuplicates( final SyncJobContext jobContext ) {
-		helper.deleteSelectedDuplicates( jobContext );
-	}
+	public void deleteSelectedDuplicates( final SyncJobContext jobContext ) { helper.deleteSelectedDuplicates( jobContext ); }
 
 	@Override
 	public void handleDeleteJob( final SyncJobContext job ) {
@@ -235,9 +230,7 @@ public class MainViewController implements ViewController {
 	}
 
 	@Override
-	public void handleStopTask( final SyncJobContext job ) {
-		job.cancelRunningTask( EXIT_TIMEOUT );
-	}
+	public void handleStopTask( final SyncJobContext job ) { job.cancelRunningTask( EXIT_TIMEOUT ); }
 
 	@Override
 	public void handleSaveSettings( final AppTheme targetTheme ) {

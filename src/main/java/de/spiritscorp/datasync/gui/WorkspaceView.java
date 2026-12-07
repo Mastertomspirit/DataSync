@@ -103,12 +103,7 @@ final class WorkspaceView extends VBox {
 	 * @param mainGui    Configuration context core coordinator link.
 	 * @param controller Strategy abstraction dealing with interface state management mutations.
 	 */
-	WorkspaceView( final Gui mainGui, final ViewController controller ) {
-		this(
-				mainGui,
-				controller,
-				new SettingsGrid( controller, mainGui.getWindowStage(), new ContextPathRenderer() ) );
-	}
+	WorkspaceView( final Gui mainGui, final ViewController controller ) { this( mainGui, controller, new SettingsGrid( controller, mainGui.getWindowStage(), new ContextPathRenderer() ) ); }
 
 	/**
 	 * For TESTING
@@ -342,13 +337,16 @@ final class WorkspaceView extends VBox {
 		contextInfoLabel.getStyleClass().addFirst( cssNotifyStatus.getCssClass() );
 
 		// Initialize asynchronous fade-out/revert timer
-		final Timeline fallbackTimeline = new Timeline( new KeyFrame(
-				Duration.seconds( durationSec ),
-				_ -> {
-					contextInfoLabel.setText( origContextText );
-					contextInfoLabel.getStyleClass().remove( cssNotifyStatus.getCssClass() );
-					contextInfoLabel.setStyle( originalStyle );
-				} ) );
+		final Timeline fallbackTimeline = new Timeline(
+				new KeyFrame(
+						Duration.seconds( durationSec ),
+						_ -> {
+							contextInfoLabel.setText( origContextText );
+							contextInfoLabel.getStyleClass().remove( cssNotifyStatus.getCssClass() );
+							contextInfoLabel.setStyle( originalStyle );
+						}
+				)
+		);
 
 		fallbackTimeline.setCycleCount( 1 );
 		fallbackTimeline.play();

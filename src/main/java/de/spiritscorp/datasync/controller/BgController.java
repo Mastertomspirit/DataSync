@@ -142,9 +142,7 @@ public class BgController {
 	 * @see #shutdownExecutors(long)
 	 */
 	public void interruptBgJob( final long timeout ) {
-		if( Platform.isFxApplicationThread() ) {
-			gui.getWindowStage().show();
-		}
+		if( Platform.isFxApplicationThread() ) gui.getWindowStage().show();
 		shutdownExecutors( timeout );
 		Debug.printDebug( "[Bg Controller] Background routine interrupted" );
 	}
@@ -185,8 +183,7 @@ public class BgController {
 		final long initialDelay = (long) ( ( bootDelay ? BOOT_START_DELAY : INITIAL_DELAY ) * timeMultiplier );
 		Debug.printDebug( "[Bg Controller] Heartbeat configured to tick every %d ms based on job preferences.", calculatedTick );
 		jobList.stream()
-				.filter( job -> job.getPreference()
-						.isBgSync() )
+				.filter( job -> job.getPreference().isBgSync() )
 				.forEach( job -> Debug.printDebug( "[Bg Controller] Executing background routine is activated for task: %s", job.getJobName() ) );
 		// Begin tracking task list rules loops
 		this.scheduler.scheduleAtFixedRate( this::checkAndQueueJobs, initialDelay, tickInterval, TimeUnit.MILLISECONDS );
@@ -239,8 +236,10 @@ public class BgController {
 			if( pref != null && pref.isBgSync() ) {
 				final long timeDelta = System.currentTimeMillis() - pref.getLastScanTime();
 				final long targetInterval = (long) ( pref.getBgTime().getTime() * timeMultiplier );
-				Debug.printDebug( "[Bg Controller] time since last check (%s): %s", job.getJobName(),
-						logFormatter.getTimeFormatted( ( System.currentTimeMillis() - pref.getLastScanTime() ) * 1_000_000 ) );
+				Debug.printDebug(
+						"[Bg Controller] time since last check (%s): %s", job.getJobName(),
+						logFormatter.getTimeFormatted( ( System.currentTimeMillis() - pref.getLastScanTime() ) * 1_000_000 )
+				);
 				Path destPath = pref.getDestPaths().getFirst();
 				if( !Files.exists( destPath, LinkOption.NOFOLLOW_LINKS ) ) {
 					Debug.printDebug( "[Bg Controller] Destination Path is offline: %s", destPath.toString() );
@@ -290,17 +289,13 @@ public class BgController {
 	private void shutdownExecutors( final long timeout ) {
 		Debug.printDebug( "[Bg Controller] Dissolving executor pools and cleaning up task contexts." );
 
-		if( scheduler != null ) {
-			scheduler.shutdownNow();
-		}
+		if( scheduler != null ) scheduler.shutdownNow();
 
 		if( workerQueue != null ) {
 			// Drops instant interrupt signals down to the thread executing the active copy sequence
 			workerQueue.shutdownNow();
 			try {
-				if( !workerQueue.awaitTermination( timeout, TimeUnit.MILLISECONDS ) ) {
-					Debug.printDebug( "[Bg Controller] Worker queue termination delayed. Enforcing lifecycle exit." );
-				}
+				if( !workerQueue.awaitTermination( timeout, TimeUnit.MILLISECONDS ) ) Debug.printDebug( "[Bg Controller] Worker queue termination delayed. Enforcing lifecycle exit." );
 			}catch( InterruptedException _ ) {
 				Thread.currentThread().interrupt();
 			}
@@ -313,9 +308,7 @@ public class BgController {
 		}
 
 		// Remove indicator shell icons
-		if( sysTray != null && bgView != null && bgView.getTrayIcon() != null ) {
-			sysTray.remove( bgView.getTrayIcon() );
-		}
+		if( sysTray != null && bgView != null && bgView.getTrayIcon() != null ) sysTray.remove( bgView.getTrayIcon() );
 
 		Debug.printDebug( "[Bg Controller] Background-Daemon terminated cleanly." );
 	}

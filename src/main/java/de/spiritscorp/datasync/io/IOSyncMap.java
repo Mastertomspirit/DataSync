@@ -54,9 +54,7 @@ class IOSyncMap {
 	/**
 	 * Binds tracking matrices to unique physical layout footprints.
 	 */
-	IOSyncMap( final String jobName ) {
-		this.jobSyncMapPath = PreferenceManager.getInstance().getConfigPath().getParent().resolve( "syncMap_" + jobName + ".json" );
-	}
+	IOSyncMap( final String jobName ) { this.jobSyncMapPath = PreferenceManager.getInstance().getConfigPath().getParent().resolve( "syncMap_" + jobName + ".json" ); }
 
 	/**
 	 * Deserializes the structural file-tracking registry from disk and hydrates the provided synchronization mapping.
@@ -82,7 +80,8 @@ class IOSyncMap {
 						objectEntry.getString( "modTimeString" ),
 						FileTime.fromMillis( Long.parseLong( objectEntry.get( "modTime" ).toString() ) ),
 						Long.parseLong( objectEntry.get( "size" ).toString() ),
-						objectEntry.getString( "fileHash" ) );
+						objectEntry.getString( "fileHash" )
+				);
 				syncMap.put( Paths.get( objectEntry.getString( "relativeFilePath" ) ), fileAttributes );
 			}
 			return true;
@@ -140,9 +139,7 @@ class IOSyncMap {
 	 */
 	boolean deleteSyncMap() {
 		try {
-			if( Files.deleteIfExists( jobSyncMapPath ) ) {
-				Debug.printDebug( "[IO Sync Map] Successfully deleted sync map file: %s", jobSyncMapPath.getFileName().toString() );
-			}
+			if( Files.deleteIfExists( jobSyncMapPath ) ) Debug.printDebug( "[IO Sync Map] Successfully deleted sync map file: %s", jobSyncMapPath.getFileName().toString() );
 			return true;
 		}catch( final IOException exception ) {
 			Debug.printDebug( "[IO Sync Map Error] File system failure while deleting file: %s", exception.getMessage() );

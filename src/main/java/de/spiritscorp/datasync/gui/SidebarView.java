@@ -196,17 +196,13 @@ final class SidebarView extends VBox {
 
 			cell.setOnDragOver( event -> {
 				// Only accept the move if functionality is enabled and data type matches
-				if( dragAndDropEnabled && event.getDragboard().hasString() ) {
-					event.acceptTransferModes( TransferMode.MOVE );
-				}
+				if( dragAndDropEnabled && event.getDragboard().hasString() ) event.acceptTransferModes( TransferMode.MOVE );
 				event.consume();
 			} );
 
 			cell.setOnDragEntered( event -> {
 				// Apply visual feedback style when dragging an item over a valid cell
-				if( dragAndDropEnabled && !cell.isEmpty() && event.getDragboard().hasString() ) {
-					cell.getStyleClass().add( CSS_DRAG );
-				}
+				if( dragAndDropEnabled && !cell.isEmpty() && event.getDragboard().hasString() ) cell.getStyleClass().add( CSS_DRAG );
 				event.consume();
 			} );
 
@@ -246,9 +242,11 @@ final class SidebarView extends VBox {
 			return cell;
 		} );
 
-		sidebarListView.getSelectionModel().selectedItemProperty().addListener( ( _, oldVal, newVal ) -> {
-			if( newVal != null && !newVal.equals( oldVal ) ) mainGui.setCurrentActiveJob( newVal );
-		} );
+		sidebarListView.getSelectionModel().selectedItemProperty().addListener(
+				( _, oldVal, newVal ) -> {
+					if( newVal != null && !newVal.equals( oldVal ) ) mainGui.setCurrentActiveJob( newVal );
+				}
+		);
 	}
 
 	/**

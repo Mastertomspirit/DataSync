@@ -89,9 +89,7 @@ public class Model {
 	 * @param <V> the type of mapped values (typically FileAttributes)
 	 * @return a synchronized, thread-safe view of a newly instantiated TreeMap
 	 */
-	public static final <K, V> Map<K, V> createMap() {
-		return Collections.synchronizedSortedMap( new TreeMap<>() );
-	}
+	public static final <K, V> Map<K, V> createMap() { return Collections.synchronizedSortedMap( new TreeMap<>() ); }
 
 	/**
 	 * Lists all files in both source and destination directories concurrently using dedicated threads.
@@ -269,16 +267,12 @@ public class Model {
 		final String failture = "Failed";
 		if( sourceMap != null ) {
 			for( final Map.Entry<Path, FileAttributes> entry : sourceMap.entrySet() ) {
-				if( failture.equals( entry.getValue().getFileHash() ) ) {
-					failMap.put( entry.getKey(), entry.getValue() );
-				}
+				if( failture.equals( entry.getValue().getFileHash() ) ) failMap.put( entry.getKey(), entry.getValue() );
 			}
 		}
 		if( destMap != null ) {
 			for( final Map.Entry<Path, FileAttributes> entry : destMap.entrySet() ) {
-				if( failture.equals( entry.getValue().getFileHash() ) ) {
-					failMap.put( entry.getKey(), entry.getValue() );
-				}
+				if( failture.equals( entry.getValue().getFileHash() ) ) failMap.put( entry.getKey(), entry.getValue() );
 			}
 		}
 		return failMap;

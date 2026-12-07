@@ -69,7 +69,8 @@ class FileScan implements Runnable {
 				fileTimeToString( bfa.lastModifiedTime() ),
 				bfa.lastModifiedTime(),
 				bfa.size(),
-				deepScan() );
+				deepScan()
+		);
 		map.put( path, fileAttributes );
 	}
 
@@ -99,9 +100,7 @@ class FileScan implements Runnable {
 		return fileTime.toInstant().atZone( ZoneId.systemDefault() ).toLocalDateTime().format( DateTimeFormatter.ofPattern( "dd.MM.yyyy  HH:mm:ss" ) );
 	}
 
-	private Path relativePath() {
-		return startPath.relativize( path );
-	}
+	private Path relativePath() { return startPath.relativize( path ); }
 
 	private String deepScan() {
 		return switch( scanType ) {

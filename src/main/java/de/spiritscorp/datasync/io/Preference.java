@@ -92,9 +92,7 @@ public final class Preference {
 	 *
 	 * @return Isolated configuration state scope.
 	 */
-	static Preference createSinglePreference( final String jobName ) {
-		return new Preference( jobName );
-	}
+	static Preference createSinglePreference( final String jobName ) { return new Preference( jobName ); }
 
 	/**
 	 * Translates local fields variables entries directly into a JSON entity.
@@ -166,9 +164,7 @@ public final class Preference {
 				}
 			}
 
-			if( jsonObject.containsKey( "trashbinPath" ) ) {
-				this.trashbinPath = Paths.get( jsonObject.getString( "trashbinPath" ) );
-			}
+			if( jsonObject.containsKey( "trashbinPath" ) ) this.trashbinPath = Paths.get( jsonObject.getString( "trashbinPath" ) );
 
 			// --- PATH FALLBACK LOGIC ---
 			// Resilient protection layer: If structural filters left arrays empty, fall back to datasync home coordinates
@@ -231,8 +227,7 @@ public final class Preference {
 	 * Persists the current timestamp as the last successful scan execution time.
 	 */
 	public void saveLastScanTime() {
-		try( BufferedWriter writer = Files.newBufferedWriter( jobScanTimePath,
-				StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING ) ) {
+		try( BufferedWriter writer = Files.newBufferedWriter( jobScanTimePath, StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING ) ) {
 			writer.write( String.valueOf( System.currentTimeMillis() ) );
 		}catch( final IOException exception ) {
 			Debug.printDebug( "[Preference Error] IO write failed at '%s' message: %s", jobScanTimePath.toString(), exception.getMessage() );
@@ -282,9 +277,7 @@ public final class Preference {
 	 */
 	private boolean removeLastScanFile() {
 		try {
-			if( Files.deleteIfExists( jobScanTimePath ) ) {
-				Debug.printDebug( "[Preferenced] Successfully deleted last scan time file: %s", jobScanTimePath.getFileName().toString() );
-			}
+			if( Files.deleteIfExists( jobScanTimePath ) ) Debug.printDebug( "[Preferenced] Successfully deleted last scan time file: %s", jobScanTimePath.getFileName().toString() );
 			return true;
 		}catch( IOException exception ) {
 			Debug.printDebug( "[Preference Error] IO remove last scan file failed at '%s' message: %s", jobScanTimePath, exception.getMessage() );
@@ -298,9 +291,7 @@ public final class Preference {
 	 * <p>
 	 * Actual I/O operations are delegated to the underlying {@code ioSyncMap} handler.
 	 */
-	public void writeSyncMap() {
-		ioSyncMap.writeSyncMap( syncMap );
-	}
+	public void writeSyncMap() { ioSyncMap.writeSyncMap( syncMap ); }
 
 	// --- Setters and Getters ---
 	public String getJobName() { return jobName; }
@@ -318,13 +309,9 @@ public final class Preference {
 		this.ioSyncMap.deleteSyncMap();
 	}
 
-	public void setSourcePath( final Path sourcePath ) {
-		this.sourcePaths.add( sourcePath );
-	}
+	public void setSourcePath( final Path sourcePath ) { this.sourcePaths.add( sourcePath ); }
 
-	public void removeSourcePath( final Path sourcePath ) {
-		this.sourcePaths.remove( sourcePath );
-	}
+	public void removeSourcePath( final Path sourcePath ) { this.sourcePaths.remove( sourcePath ); }
 
 	public ArrayList<Path> getDestPaths() { return destPaths; }
 

@@ -102,9 +102,7 @@ public class BgView {
 	public TrayIcon getTrayIcon() { return trayIcon; }
 
 	@Override
-	public int hashCode() {
-		return Objects.hash( bgController, trayIcon );
-	}
+	public int hashCode() { return Objects.hash( bgController, trayIcon ); }
 
 	@Override
 	public boolean equals( final Object obj ) {

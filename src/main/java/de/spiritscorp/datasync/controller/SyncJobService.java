@@ -119,8 +119,10 @@ public class SyncJobService {
 				appendLogData( context, logFormatter.formatMaps( pref.getScanMode(), result.get( 0 ), result.get( 1 ), result.get( 2 ) ) );
 				appendLogData( context, String.format( "Quelldateien: %d Stück und Zieldateien: %d Stück", stats[0], stats[1] ) );
 				appendLogData( context, String.format( "Zu löschende Dateien: %d", result.get( 2 ).size() ) );
-				appendLogData( context,
-						String.format( "Größe aller Quelldateien: %s | Größe aller Zieldateien: %s", logFormatter.getReadableBytes( stats[2] ), logFormatter.getReadableBytes( stats[3] ) ) );
+				appendLogData(
+						context,
+						String.format( "Größe aller Quelldateien: %s | Größe aller Zieldateien: %s", logFormatter.getReadableBytes( stats[2] ), logFormatter.getReadableBytes( stats[3] ) )
+				);
 				startTime = System.nanoTime();
 				final boolean success = model.syncFiles( context, result, pref.getSyncMap(), startSourcePath, startDestPath, false );
 				final String syncTimeFormatted = logFormatter.getTimeFormatted( System.nanoTime() - startTime ) + " Laufzeit für das Synchronisieren";
@@ -192,17 +194,17 @@ public class SyncJobService {
 
 				appendLogData( context, logFormatter.formatMaps( pref.getScanMode(), sourceMap, destMap, failMap ) );
 				appendLogData( context, String.format( "Quelldateien: %d Stück und Zieldateien: %d Stück", stats[0], stats[1] ) );
-				appendLogData( context,
-						String.format( "Größe aller Quelldateien: %s | Größe aller Zieldateien: %s", logFormatter.getReadableBytes( stats[2] ), logFormatter.getReadableBytes( stats[3] ) ) );
+				appendLogData(
+						context,
+						String.format( "Größe aller Quelldateien: %s | Größe aller Zieldateien: %s", logFormatter.getReadableBytes( stats[2] ), logFormatter.getReadableBytes( stats[3] ) )
+				);
 				appendLogData( context, String.format( "Fehlerhafter Zugriff: %d", failMap.size() ) );
 
 				boolean success = false;
 				String backupTimeFormatted = "";
 
 				boolean delete = true;
-				if( !pref.isAutoDel() ) {
-					delete = dialogService.promptYesNo( "Dateien löschen", "Löschen bestätigen?", "Alle gelöschten Dateien auch im Zielverzeichnis löschen?" );
-				}
+				if( !pref.isAutoDel() ) delete = dialogService.promptYesNo( "Dateien löschen", "Löschen bestätigen?", "Alle gelöschten Dateien auch im Zielverzeichnis löschen?" );
 
 				if( pref.isAutoSync() || dialogService.promptYesNo( "Dateien sichern", "Kopieren bestätigen?", "Alle neuen Dateien in  das Zielverzeichnis kopieren?" ) ) {
 					startTime = System.nanoTime();
@@ -269,10 +271,13 @@ public class SyncJobService {
 				final List<SyncJobContext.FileRow> preparedRows = new ArrayList<>();
 				if( duplicateMap != null && !duplicateMap.isEmpty() ) {
 					for( final Map.Entry<Path, FileAttributes> entry : duplicateMap.entrySet() ) {
-						preparedRows.add( new SyncJobContext.FileRow(
-								entry.getKey(),
-								entry.getValue(),
-								logFormatter.getReadableBytes( entry.getValue().getSize() ) ) );
+						preparedRows.add(
+								new SyncJobContext.FileRow(
+										entry.getKey(),
+										entry.getValue(),
+										logFormatter.getReadableBytes( entry.getValue().getSize() )
+								)
+						);
 					}
 				}
 
@@ -308,9 +313,7 @@ public class SyncJobService {
 	public void deleteSelectedDuplicates( final SyncJobContext context ) {
 		final ArrayList<SyncJobContext.FileRow> toDelete = new ArrayList<>();
 		for( final SyncJobContext.FileRow row : context.getDuplicateFiles() ) {
-			if( row.isSelected() ) {
-				toDelete.add( row );
-			}
+			if( row.isSelected() ) toDelete.add( row );
 		}
 
 		if( toDelete.isEmpty() ) {
@@ -327,9 +330,7 @@ public class SyncJobService {
 			try {
 				for( final SyncJobContext.FileRow row : toDelete ) {
 					if( Thread.currentThread().isInterrupted() ) throw new InterruptedException();
-					if( Files.deleteIfExists( row.getFileSystemPath() ) ) {
-						successCount++;
-					}
+					if( Files.deleteIfExists( row.getFileSystemPath() ) ) successCount++;
 				}
 				final int finalSuccess = successCount;
 				Platform.runLater( () -> {
@@ -405,8 +406,7 @@ public class SyncJobService {
 					final ProcessBuilder pb = new ProcessBuilder( crontab, "-" );
 					final Process process = pb.start();
 
-					try( BufferedWriter writer = new BufferedWriter(
-							new OutputStreamWriter( process.getOutputStream(), StandardCharsets.UTF_8 ) ) ) {
+					try( BufferedWriter writer = new BufferedWriter( new OutputStreamWriter( process.getOutputStream(), StandardCharsets.UTF_8 ) ) ) {
 						writer.write( cronPayload );
 						writer.newLine(); // Unix crontab standard strictly requires a trailing newline character
 					}
@@ -418,9 +418,7 @@ public class SyncJobService {
 			}catch( final IOException | InterruptedException e ) {
 				Debug.printError( "[Controller Helper Error] Set Unix crontab daemon automated launch failed: %s", e.getMessage() );
 				Debug.printException( getClass(), e );
-				if( e instanceof InterruptedException ) {
-					Thread.currentThread().interrupt();
-				}
+				if( e instanceof InterruptedException ) Thread.currentThread().interrupt();
 				return false;
 			}
 		}
@@ -430,12 +428,8 @@ public class SyncJobService {
 	private String computeBootFlags() {
 		final StringBuilder stringBuilder = new StringBuilder();
 		final PreferenceManager manager = PreferenceManager.getInstance();
-		if( Main.isDebugToFile() ) {
-			stringBuilder.append( String.format( " %s", CLIFlags.DEBUG_TO_FILE.getLongFlag() ) );
-		}
-		if( manager.isCustomConfigDir() ) {
-			stringBuilder.append( String.format( " %s %s", CLIFlags.CONFIG_DIR.getLongFlag(), manager.getConfigPath().getParent().toString() ) );
-		}
+		if( Main.isDebugToFile() ) stringBuilder.append( String.format( " %s", CLIFlags.DEBUG_TO_FILE.getLongFlag() ) );
+		if( manager.isCustomConfigDir() ) stringBuilder.append( String.format( " %s %s", CLIFlags.CONFIG_DIR.getLongFlag(), manager.getConfigPath().getParent().toString() ) );
 		return stringBuilder.toString();
 	}
 
@@ -446,7 +440,5 @@ public class SyncJobService {
 		} );
 	}
 
-	private void appendLogData( final SyncJobContext context, final String line ) {
-		Platform.runLater( () -> context.appendLog( line ) );
-	}
+	private void appendLogData( final SyncJobContext context, final String line ) { Platform.runLater( () -> context.appendLog( line ) ); }
 }

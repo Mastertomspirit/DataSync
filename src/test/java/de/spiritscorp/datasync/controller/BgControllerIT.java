@@ -165,9 +165,7 @@ class BgControllerIT {
 		// Intercept the execution hook on the live job to signal our test thread when it running state changes
 		doAnswer( invocation -> {
 			final Boolean isRunning = invocation.getArgument( 0 );
-			if( isRunning ) {
-				jobStartedLatch.countDown();
-			}
+			if( isRunning ) jobStartedLatch.countDown();
 			return null;
 		} ).when( liveJob ).setRunning( anyBoolean() );
 		integrationJobList.add( liveJob );

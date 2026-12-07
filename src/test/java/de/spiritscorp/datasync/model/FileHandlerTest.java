@@ -122,10 +122,7 @@ class FileHandlerTest {
 	}
 
 	@AfterEach
-	void tearDown() {
-		if( mockedDebug != null )
-			mockedDebug.close();
-	}
+	void tearDown() { if( mockedDebug != null ) mockedDebug.close(); }
 
 	// =========================================================================
 	// 1. DELETE FILES - EXTREME SCENARIOS
@@ -167,16 +164,17 @@ class FileHandlerTest {
 					targetMap.clear();
 					fileHandler.listFiles( pathList, targetMap, ScanType.FLAT_SCAN, false );
 				}
-				default -> {
-				}
+				default -> {}
 			}
 
-			assertAll( "Verifiziere sofortigen Abbruch der Verarbeitung bei gesetztem Interrupt-Flag",
+			assertAll(
+					"Verifiziere sofortigen Abbruch der Verarbeitung bei gesetztem Interrupt-Flag",
 					() -> mockedDebug.verify( () -> Debug.printDebug( contains( "[File Handler] Interrupt! " ), eq( payload ) ), times( 1 ) ),
 					() -> staticFilesMock.verify( () -> Files.delete( any( Path.of( "" ).getClass() ) ), never() ),
 					() -> staticFilesMock.verify( () -> Files.copy( any( Path.of( "" ).getClass() ), any() ), never() ),
 					() -> staticFilesMock.verify( () -> Files.walkFileTree( any( Path.of( "" ).getClass() ), any() ), never() ),
-					() -> assertTrue( targetMap.isEmpty(), "Collections müssen auch bei Abbruch bereinigt werden" ) );
+					() -> assertTrue( targetMap.isEmpty(), "Collections müssen auch bei Abbruch bereinigt werden" )
+			);
 		}finally {
 			// Clear interrupt status to restore environmental baselines for sequential test runners
 			Thread.interrupted();
@@ -222,13 +220,12 @@ class FileHandlerTest {
 
 			fileHandler.deleteFiles( executionMap, logOn, useTrashbin, trashDir );
 
-			assertAll( "Verify standard batch deletion post-conditions and tracking loops",
+			assertAll(
+					"Verify standard batch deletion post-conditions and tracking loops",
 					() -> assertTrue( executionMap.isEmpty(), "Operational map must clear completely to prevent memory leaks" ),
 					() -> assertFalse( Files.exists( fileTarget ), "Target file must be permanently detached from source node path" ),
 					() -> {
-						if( useTrashbin && logOn ) {
-							verify( mockedLogger, times( 1 ) ).setEntry( eq( fileTarget.toString() ), eq( LOG_COULD_NOT_MOVE_TO_TRASHBIN ), any() );
-						}
+						if( useTrashbin && logOn ) verify( mockedLogger, times( 1 ) ).setEntry( eq( fileTarget.toString() ), eq( LOG_COULD_NOT_MOVE_TO_TRASHBIN ), any() );
 					},
 					() -> {
 						if( useTrashbin && !logOn ) {
@@ -246,7 +243,8 @@ class FileHandlerTest {
 						}else {
 							verify( mockedLogger, never() ).printStatus();
 						}
-					} );
+					}
+			);
 		}
 	}
 
@@ -259,7 +257,8 @@ class FileHandlerTest {
 		return Stream.of(
 				Arguments.of( "/mnt/share/ok.txt", false, true, false, LOG_DELETE ),
 				Arguments.of( "/mnt/share/locked.dat", false, false, false, LOG_DELETE_UNWRITABLE ),
-				Arguments.of( "/mnt/share/corrupt.io", true, true, true, LOG_DELETE_FAILED ) );
+				Arguments.of( "/mnt/share/corrupt.io", true, true, true, LOG_DELETE_FAILED )
+		);
 	}
 
 	/**
@@ -303,9 +302,11 @@ class FileHandlerTest {
 
 			fileHandler.deleteFiles( executionMap, true, false, null );
 
-			assertAll( "Verify isolated error interception mechanics and tracking map flushing",
+			assertAll(
+					"Verify isolated error interception mechanics and tracking map flushing",
 					() -> verify( mockedLogger, times( 1 ) ).setEntry( pathStr, expectedLogStatus, mockAttr ),
-					() -> assertTrue( executionMap.isEmpty(), "Operational tracking map must be cleared down upon loop completion" ) );
+					() -> assertTrue( executionMap.isEmpty(), "Operational tracking map must be cleared down upon loop completion" )
+			);
 		}
 	}
 
@@ -367,7 +368,8 @@ class FileHandlerTest {
 
 			fileHandler.deleteFiles( executionMap, true, false, null );
 
-			assertAll( "Verify deep permission workarounds and defensive logging output metrics",
+			assertAll(
+					"Verify deep permission workarounds and defensive logging output metrics",
 					// 1x ok.txt(Dos) 2x posix_ok.dat 2x locked.dat = 5 times
 					() -> staticFilesMock.verify( () -> Files.getFileAttributeView( any(), any(), any() ), times( 5 ) ),
 					() -> staticFilesMock.verify( () -> Files.delete( mockPathSuccess ), times( 1 ) ),
@@ -379,7 +381,8 @@ class FileHandlerTest {
 					() -> verify( mockedLogger, times( 1 ) ).setEntry( "/mnt/share/posix_ok.dat", LOG_DELETE, mockAttrPosixSuccess ),
 					() -> verify( mockedLogger, times( 1 ) ).setEntry( "/mnt/share/locked.dat", LOG_DELETE_UNWRITABLE, mockAttrLock ),
 					() -> verify( mockedLogger, times( 1 ) ).setEntry( "/mnt/share/corrupt.io", LOG_DELETE_FAILED, mockAttrException ),
-					() -> assertTrue( executionMap.isEmpty(), "Context tracking map must be cleared down regardless of single internal element failures" ) );
+					() -> assertTrue( executionMap.isEmpty(), "Context tracking map must be cleared down regardless of single internal element failures" )
+			);
 		}
 	}
 
@@ -397,7 +400,8 @@ class FileHandlerTest {
 				// Windows equivalents using backslash/drive semantics natively under the hood
 				Arguments.of( "flat_file.txt", false, Configuration.windows() ),
 				Arguments.of( "sub\\folder\\nested_file.bin", false, Configuration.windows() ),
-				Arguments.of( "deep\\level\\nodes\\item.assets", true, Configuration.windows() ) );
+				Arguments.of( "deep\\level\\nodes\\item.assets", true, Configuration.windows() )
+		);
 	}
 
 	/**
@@ -445,11 +449,13 @@ class FileHandlerTest {
 
 			// Assert
 			final Path targetExpectedPath = destinationRoot.resolve( relativePathStr );
-			assertAll( "Verify deep path replication routing and automatic target structure generation",
+			assertAll(
+					"Verify deep path replication routing and automatic target structure generation",
 					() -> assertTrue( Files.exists( targetExpectedPath ), "Missing target directory hierarchies must resolve automatically" ),
 					() -> assertEquals( dataPayload, Files.readString( targetExpectedPath ), "Payload integrity verified" ),
 					() -> assertEquals( fileTime, Files.getAttribute( targetExpectedPath, "creationTime" ), "Create Time is not as expected" ),
-					() -> assertTrue( jobMap.isEmpty(), "Job task map cache must be cleanly flushed upon execution success" ) );
+					() -> assertTrue( jobMap.isEmpty(), "Job task map cache must be cleanly flushed upon execution success" )
+			);
 		}
 	}
 
@@ -538,21 +544,25 @@ class FileHandlerTest {
 			fileHandler.copyFiles( jobMap, true, mockDestPathBase );
 
 			// Assert
-			assertAll( "Verify that replication breaks safely before invoking illegal filesystem manipulations",
+			assertAll(
+					"Verify that replication breaks safely before invoking illegal filesystem manipulations",
 					() -> {
 						if( CopyFaultScenario.UNEXPECTED_FILESYSTEM == scenario ||
 								CopyFaultScenario.PERMISSION_FAULT_POSIX == scenario ||
 								CopyFaultScenario.PERMISSION_FAULT_DOS == scenario ) {
-							staticFilesMock.verify( () -> Files.copy( any( Path.class ),
-									any( Path.class ),
-									eq( StandardCopyOption.REPLACE_EXISTING ),
-									eq( StandardCopyOption.COPY_ATTRIBUTES ) ), never() );
-						}else if( CopyFaultScenario.COPY_SUCCESS == scenario ) {
-							staticFilesMock.verify( () -> Files.copy( any( Path.class ), any( Path.class ), any(), any() ), times( 1 ) );
-						}
+							staticFilesMock.verify(
+									() -> Files.copy(
+											any( Path.class ),
+											any( Path.class ),
+											eq( StandardCopyOption.REPLACE_EXISTING ),
+											eq( StandardCopyOption.COPY_ATTRIBUTES )
+									), never()
+							);
+						}else if( CopyFaultScenario.COPY_SUCCESS == scenario ) { staticFilesMock.verify( () -> Files.copy( any( Path.class ), any( Path.class ), any(), any() ), times( 1 ) ); }
 					},
 					() -> verify( mockedLogger, times( 1 ) ).setEntry( "/err/target_locked.dat", expectedLogMessage, mockAttr ),
-					() -> assertTrue( jobMap.isEmpty(), "The transactional engine queue map must be forcefully flushed" ) );
+					() -> assertTrue( jobMap.isEmpty(), "The transactional engine queue map must be forcefully flushed" )
+			);
 		}
 	}
 
@@ -595,11 +605,15 @@ class FileHandlerTest {
 			fileHandler.listFiles( scanRegistryList, outputResultMap, ScanType.FLAT_SCAN, subDirFlag );
 
 			// Assert - Verify that the internal baseDir shift maps perfectly into the tracking attributes
-			assertAll( "Verify architectural edge-path evaluation layers and framework tracking links",
+			assertAll(
+					"Verify architectural edge-path evaluation layers and framework tracking links",
 					() -> assertEquals( 1, outputResultMap.size(), "The operation container must catch and register exactly one active file node" ),
 					() -> assertTrue( outputResultMap.containsKey( sampleFile ), "The absolute file system path node pointer must be present as a key lookup index" ),
-					() -> assertEquals( fileSystem.getPath( expectedRelativePath ), outputResultMap.get( sampleFile ).getRelativeFilePath(),
-							"The calculated relative path layout configuration must match the targeted tracking strategy matrix" ) );
+					() -> assertEquals(
+							fileSystem.getPath( expectedRelativePath ), outputResultMap.get( sampleFile ).getRelativeFilePath(),
+							"The calculated relative path layout configuration must match the targeted tracking strategy matrix"
+					)
+			);
 		}
 	}
 
@@ -638,17 +652,22 @@ class FileHandlerTest {
 				fileHandler.listFiles( pathRegistry, resultsMap, ScanType.FLAT_SCAN, false );
 
 				// Assert
-				assertAll( "Verify that structural disk faults are isolated cleanly without crashing parallel processing lanes",
+				assertAll(
+						"Verify that structural disk faults are isolated cleanly without crashing parallel processing lanes",
 						// 1. Verify the exception inside walkTree was caught and routed to the debug frame
-						() -> mockedDebug.verify( () -> Debug.printDebug(
-								contains( "[File Handler Error] Error on walking directory path: %s with message: %s" ),
-								eq( failingRoot.toString() ),
-								eq( exceptionPayload ) ),
-								times( 1 ) ),
+						() -> mockedDebug.verify(
+								() -> Debug.printDebug(
+										contains( "[File Handler Error] Error on walking directory path: %s with message: %s" ),
+										eq( failingRoot.toString() ),
+										eq( exceptionPayload )
+								),
+								times( 1 )
+						),
 						// 2. The failure must not clear or prevent population of healthy scan segments
 						() -> assertEquals( 1, resultsMap.size(), "The results map must contain exactly one entry from the healthy directory segment" ),
 						// 3. Ensure the healthy file asset was safely resolved
-						() -> assertTrue( resultsMap.containsKey( healthyFile ), "The tracking index must contain the verified file from the operational partition" ) );
+						() -> assertTrue( resultsMap.containsKey( healthyFile ), "The tracking index must contain the verified file from the operational partition" )
+				);
 			}
 		}
 	}
@@ -674,9 +693,11 @@ class FileHandlerTest {
 			fileHandler.listFiles( searchTargets, outputMap, ScanType.FLAT_SCAN, false );
 
 			// Assert
-			assertAll( "Verify dead execution segments drop early before activating file walker routines",
+			assertAll(
+					"Verify dead execution segments drop early before activating file walker routines",
 					() -> staticFilesMock.verify( () -> Files.walkFileTree( eq( deadPath ), any() ), never() ),
-					() -> assertTrue( outputMap.isEmpty(), "Output configuration maps must remain blank when target volumes are offline" ) );
+					() -> assertTrue( outputMap.isEmpty(), "Output configuration maps must remain blank when target volumes are offline" )
+			);
 		}
 	}
 
@@ -686,13 +707,18 @@ class FileHandlerTest {
 				// Format: OS-Config, Raw Base Expression, Relative File Segment, SubDir-Flag, Expected Clean Relative Path
 				Arguments.of( Configuration.unix(), "cloud/./sync/../sync", "nested/file.log", false, "nested/file.log", "/cloud/sync/nested/file.log" ),
 				Arguments.of( Configuration.unix(), "cloud/./sync/../sync", "nested/file.log", true, "sync/nested/file.log", "/cloud/sync/nested/file.log" ),
-				Arguments.of( Configuration.unix(), "cloud/./sync/../sync/a/b/c/d/e/f/g/../../../", "nested/file.log",
-						true, "d/nested/file.log", "/cloud/sync/a/b/c/d/nested/file.log" ),
+				Arguments.of(
+						Configuration.unix(), "cloud/./sync/../sync/a/b/c/d/e/f/g/../../../", "nested/file.log",
+						true, "d/nested/file.log", "/cloud/sync/a/b/c/d/nested/file.log"
+				),
 				// Windows equivalents demonstrating dirty token cleanup and native backslash handling
 				Arguments.of( Configuration.windows(), "data\\.\\sync\\..\\sync", "nested\\file.log", false, "nested\\file.log", "C:\\data\\sync\\nested\\file.log" ),
 				Arguments.of( Configuration.windows(), "data\\.\\sync\\..\\sync", "nested\\file.log", true, "sync\\nested\\file.log", "C:\\data\\sync\\nested\\file.log" ),
-				Arguments.of( Configuration.windows(), "data\\.\\sync\\..\\sync\\..\\workspace\\to\\path\\go", "nested\\file.log",
-						true, "go\\nested\\file.log", "C:\\data\\workspace\\to\\path\\go\\nested\\file.log" ) );
+				Arguments.of(
+						Configuration.windows(), "data\\.\\sync\\..\\sync\\..\\workspace\\to\\path\\go", "nested\\file.log",
+						true, "go\\nested\\file.log", "C:\\data\\workspace\\to\\path\\go\\nested\\file.log"
+				)
+		);
 	}
 
 	/**
@@ -745,12 +771,18 @@ class FileHandlerTest {
 			final Path registeredAbsoluteKey = outputResultMap.keySet().iterator().next();
 			final FileAttributes trackedAttributes = outputResultMap.get( registeredAbsoluteKey );
 
-			assertAll( "Ensure the file was found despite the dirty lookup index",
+			assertAll(
+					"Ensure the file was found despite the dirty lookup index",
 					() -> assertEquals( 1, outputResultMap.size(), "The registry container must catch exactly one active file node" ),
-					() -> assertEquals( expectedCleanRelativePath, trackedAttributes.getRelativeFilePath().toString(),
-							"The internal tracking layout must be fully normalized, stripping all relative directory tokens" ),
-					() -> assertEquals( expectedCleanFullPath, registeredAbsoluteKey.toString(),
-							"The internal tracking layout must be fully normalized, stripping all relative directory tokens" ) );
+					() -> assertEquals(
+							expectedCleanRelativePath, trackedAttributes.getRelativeFilePath().toString(),
+							"The internal tracking layout must be fully normalized, stripping all relative directory tokens"
+					),
+					() -> assertEquals(
+							expectedCleanFullPath, registeredAbsoluteKey.toString(),
+							"The internal tracking layout must be fully normalized, stripping all relative directory tokens"
+					)
+			);
 		}
 	}
 
@@ -800,17 +832,14 @@ class FileHandlerTest {
 			fileHandler.listFiles( searchPaths, resultMap, ScanType.FLAT_SCAN, false );
 
 			// Assert
-			assertAll( "Verify comprehensive file tree traversal filtering and asynchronous data synchronization footprint",
-					() -> assertEquals( 1, resultMap.size(),
-							"The resulting map must contain exactly 1 entry; system trash subtrees must be bypassed completely" ),
-					() -> assertTrue( resultMap.containsKey( activeFile ),
-							"The tracking collection must map and contain the valid regular file path 'report.pdf'" ),
-					() -> assertNotNull( resultMap.get( activeFile ),
-							"The mapped entry value for the valid file must be a fully initialized FileAttributes instance" ),
-					() -> assertFalse( resultMap.containsKey( ignoredRecycleFile ),
-							"The synchronization tracking layout must explicitly exclude files located inside the $RECYCLE.BIN directory" ),
-					() -> assertFalse( resultMap.containsKey( ignoredTrashFile ),
-							"The synchronization tracking layout must explicitly exclude files located inside the Papierkorb directory" ) );
+			assertAll(
+					"Verify comprehensive file tree traversal filtering and asynchronous data synchronization footprint",
+					() -> assertEquals( 1, resultMap.size(), "The resulting map must contain exactly 1 entry; system trash subtrees must be bypassed completely" ),
+					() -> assertTrue( resultMap.containsKey( activeFile ), "The tracking collection must map and contain the valid regular file path 'report.pdf'" ),
+					() -> assertNotNull( resultMap.get( activeFile ), "The mapped entry value for the valid file must be a fully initialized FileAttributes instance" ),
+					() -> assertFalse( resultMap.containsKey( ignoredRecycleFile ), "The synchronization tracking layout must explicitly exclude files located inside the $RECYCLE.BIN directory" ),
+					() -> assertFalse( resultMap.containsKey( ignoredTrashFile ), "The synchronization tracking layout must explicitly exclude files located inside the Papierkorb directory" )
+			);
 		}
 	}
 
@@ -854,14 +883,13 @@ class FileHandlerTest {
 
 			// Assert
 			final Path expectedTargetFile = destinationRoot.resolve( relativeLayout );
-			assertAll( "Verify absolute payload transfer success and environmental structural integrity",
-					() -> assertTrue( Files.exists( expectedTargetFile ),
-							"The engine must automatically generate missing target directory trees during the copy phase" ),
-					() -> assertEquals( dataPayload, Files.readString( expectedTargetFile ),
-							"The target file contents must match the source stream data exactly without corruption" ),
+			assertAll(
+					"Verify absolute payload transfer success and environmental structural integrity",
+					() -> assertTrue( Files.exists( expectedTargetFile ), "The engine must automatically generate missing target directory trees during the copy phase" ),
+					() -> assertEquals( dataPayload, Files.readString( expectedTargetFile ), "The target file contents must match the source stream data exactly without corruption" ),
 					// Since the transaction succeeded, the job map must be flushed to confirm completion tracking
-					() -> assertTrue( jobMap.isEmpty(),
-							String.format( "The job tracking queue map must be empty after execution success but contained %d items", jobMap.size() ) ) );
+					() -> assertTrue( jobMap.isEmpty(), String.format( "The job tracking queue map must be empty after execution success but contained %d items", jobMap.size() ) )
+			);
 		}
 	}
 
@@ -892,11 +920,13 @@ class FileHandlerTest {
 			fileHandler.deleteFiles( jobMap, false, false, null );
 
 			// Assert
-			assertAll( "Verify absolute file purge execution and operational structural cleanup consistency",
+			assertAll(
+					"Verify absolute file purge execution and operational structural cleanup consistency",
 					// 1. Check if the file is completely wiped from the virtual storage block
 					() -> assertTrue( Files.notExists( targetFile ), "The file engine must physically wipe the targeted file asset from the storage layer" ),
 					// 2. Since the deletion succeeded, the tracking map must be flushed clean
-					() -> assertTrue( jobMap.isEmpty(), String.format( "The job tracking queue map must be empty after execution success but contained %d items", jobMap.size() ) ) );
+					() -> assertTrue( jobMap.isEmpty(), String.format( "The job tracking queue map must be empty after execution success but contained %d items", jobMap.size() ) )
+			);
 		}
 	}
 }

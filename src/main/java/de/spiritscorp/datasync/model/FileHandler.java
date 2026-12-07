@@ -55,9 +55,7 @@ class FileHandler {
 	 *
 	 * @param logger the logger instance to be used for diagnostic output
 	 */
-	FileHandler( final Logger logger ) {
-		this.log = logger;
-	}
+	FileHandler( final Logger logger ) { this.log = logger; }
 
 	/**
 	 * Scans the provided directory paths asynchronously to collect file attributes.
@@ -80,9 +78,7 @@ class FileHandler {
 					executor.shutdownNow();
 					return;
 				}
-				if( Files.exists( path ) ) {
-					walkTree( path.normalize(), executor, resultMap, deepScan, subDir );
-				}
+				if( Files.exists( path ) ) walkTree( path.normalize(), executor, resultMap, deepScan, subDir );
 			}
 			executor.shutdown();
 			while( !executor.awaitTermination( 100, TimeUnit.MILLISECONDS ) ) {

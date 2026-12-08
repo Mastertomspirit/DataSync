@@ -79,7 +79,7 @@
 		<gpg.expiry>never</gpg.expiry>
 
 		<!-- Plugin versions -->
-		<pl_git_commit_id>10.0.1</pl_git_commit_id>
+		<pl_git_commit_id>10.0.2</pl_git_commit_id>
 		<pl_license>5.1.2</pl_license>
 		<pl_formatter>2.29.0</pl_formatter>
 		<pl_properties.version>1.4.0</pl_properties.version>

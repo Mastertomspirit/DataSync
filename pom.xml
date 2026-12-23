@@ -100,7 +100,7 @@
 		<pl_checkstyle_puppycrawl.version>14.5.0</pl_checkstyle_puppycrawl.version>
 		<pl_pmd.version>3.28.0</pl_pmd.version>
 		<pl_release>3.3.1</pl_release>
-		<pl_source>3.4.0</pl_source>
+		<pl_source>3.5.0</pl_source>
 		<pl_javadoc>3.12.0</pl_javadoc>
 		<pl_gpg>3.2.8</pl_gpg>
 		<pl_project_info.version>3.9.0</pl_project_info.version>

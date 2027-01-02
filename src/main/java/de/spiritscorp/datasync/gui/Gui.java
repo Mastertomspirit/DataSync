@@ -257,7 +257,7 @@ public class Gui extends Application {
 		infoBox.getStyleClass().addAll( "info-box" );
 		final Label appTitle = new Label( "DataSync Core Engine" );
 		appTitle.getStyleClass().addAll( "app-title-label" );
-		final Label version = new Label( "Programmversion: " + Main.VERSION );
+		final Label version = new Label( "Programmversion: v" + Main.VERSION );
 		final Label vendor = new Label( "Lizenznehmer / Entwickler: Tom Spirit" );
 		final Label copyright = new Label( "Copyright: Licensed under GNU GPL v3.0 Copyleft System." );
 		final Separator sep = new Separator();

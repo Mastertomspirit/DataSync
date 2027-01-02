@@ -140,7 +140,7 @@ public class MainViewController implements ViewController {
 	@Override
 	public void handleAutostart( final boolean autostart ) {
 		manager.setGlobalAutoStart( autostart );
-		if( helper.setOSAutostart( autostart ) && manager.saveAllPreferences() ) {
+		if( helper.modOSAutostart( autostart ) && manager.saveAllPreferences() ) {
 			Debug.printDebug( "[Settings] OS desktop autostart hooks successfully synchronized to state: " + autostart );
 		}else {
 			Debug.printDebug( "[Settings] Warning: Failed to apply host operating system autostart modifications." );

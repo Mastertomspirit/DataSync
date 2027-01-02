@@ -20,27 +20,20 @@ package de.spiritscorp.datasync.controller;
  * 		along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import java.io.BufferedWriter;
 import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import javafx.application.Platform;
 
-import de.spiritscorp.datasync.CLIFlags;
-import de.spiritscorp.datasync.Main;
+import de.spiritscorp.datasync.boot.AutostartManager;
 import de.spiritscorp.datasync.gui.DialogService;
 import de.spiritscorp.datasync.io.Debug;
 import de.spiritscorp.datasync.io.Logger;
 import de.spiritscorp.datasync.io.Preference;
-import de.spiritscorp.datasync.io.PreferenceManager;
 import de.spiritscorp.datasync.model.FileAttributes;
 import de.spiritscorp.datasync.model.Model;
 
@@ -344,7 +337,7 @@ public class SyncJobService {
 				Debug.printDebug( "[Controller Helper Error] Duplicate deletion aborted: %s", e.getMessage() );
 				Debug.printException( this.getClass(), e );
 				Thread.currentThread().interrupt();
-			}catch( final Exception e ) {
+			}catch( final IllegalStateException | IOException e ) {
 				updateUIStatus( context, false, "Fehler beim Löschen: " + e.getMessage() );
 				Debug.printDebug( "[Controller Helper Error] Duplicate deletion failed: %s", e.getMessage() );
 				Debug.printException( this.getClass(), e );
@@ -357,81 +350,12 @@ public class SyncJobService {
 	}
 
 	/**
-	 * Configures or evicts background host operating system daemon startup triggers.
-	 * Adjusts system registry run hives on Windows environments or modifies cron execution
-	 * tables on Linux platforms via secure subprocess execution abstractions.
+	 * Configures DataSync to launch when the user signs in on Windows or Linux.
 	 *
-	 * @param set Target flag to dictate whether to register or clear system integration entries.
-	 * @return true if the underlying system environment sub-process sequences executed without exceptions.
+	 * @param set whether to register or remove the autostart entry
+	 * @return false if updating the entry failed
 	 */
-	public boolean setOSAutostart( final boolean set ) {
-		final String javaPath = System.getProperty( "sun.boot.library.path" );
-		final String exePath = System.getProperty( "jpackage.app-path" );
-		final String datei = System.getProperty( "sun.java.command" );
-		final String fullPath = Paths.get( "" ).toAbsolutePath().toString() + System.getProperty( "file.separator" ) + datei;
-		final String possibleOS = System.getProperty( "os.name" );
-		String operatingSystem = "";
-		if( possibleOS != null ) operatingSystem = possibleOS.toLowerCase( Locale.ROOT );
-		final String flags = computeBootFlags();
-
-		if( operatingSystem.contains( "win" ) ) {
-			final String regCmd = "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run";
-			try {
-				if( set ) {
-					// No literal interior quote escapes required; ProcessBuilder insulates whitespaces
-					final String dataPayload = ( exePath == null )
-							? String.format( "%s\\javaw.exe -Xmx200m -jar %s %s %s", javaPath, datei, CLIFlags.BOOT_DELAY.getLongFlag(), flags )
-							: String.format( "%s %s %s", exePath, CLIFlags.BOOT_DELAY.getLongFlag(), flags );
-
-					final ProcessBuilder pb = new ProcessBuilder( "reg", "add", regCmd, "/v", "DataSync", "/t", "REG_SZ", "/d", dataPayload, "/f" );
-					pb.start();
-				}else {
-					final ProcessBuilder pb = new ProcessBuilder( "reg", "delete", regCmd, "/v", "DataSync", "/f" );
-					pb.start();
-				}
-			}catch( final IOException e ) {
-				Debug.printError( "[Controller Helper Error] Set Windows registry autostart tracking hive failed: %s", e.getMessage() );
-				Debug.printException( getClass(), e );
-				return false;
-			}
-		}else if( operatingSystem.contains( "nix" ) || operatingSystem.contains( "aix" ) || operatingSystem.contains( "nux" ) ) {
-			final String crontab = "crontab";
-			try {
-				if( set ) {
-					final String cronPayload = ( exePath == null )
-							? String.format( "@reboot %s/java -jar %s %s %s", javaPath, fullPath, CLIFlags.BOOT_DELAY.getLongFlag(), flags )
-							: String.format( "@reboot %s %s %s", exePath, CLIFlags.BOOT_DELAY.getLongFlag(), flags );
-
-					// Feed crontab structural inputs directly via process input stream pipelining
-					final ProcessBuilder pb = new ProcessBuilder( crontab, "-" );
-					final Process process = pb.start();
-
-					try( BufferedWriter writer = new BufferedWriter( new OutputStreamWriter( process.getOutputStream(), StandardCharsets.UTF_8 ) ) ) {
-						writer.write( cronPayload );
-						writer.newLine(); // Unix crontab standard strictly requires a trailing newline character
-					}
-					process.waitFor();
-				}else {
-					final ProcessBuilder pb = new ProcessBuilder( crontab, "-r" );
-					pb.start().waitFor();
-				}
-			}catch( final IOException | InterruptedException e ) {
-				Debug.printError( "[Controller Helper Error] Set Unix crontab daemon automated launch failed: %s", e.getMessage() );
-				Debug.printException( getClass(), e );
-				if( e instanceof InterruptedException ) Thread.currentThread().interrupt();
-				return false;
-			}
-		}
-		return true;
-	}
-
-	private String computeBootFlags() {
-		final StringBuilder stringBuilder = new StringBuilder();
-		final PreferenceManager manager = PreferenceManager.getInstance();
-		if( Main.isDebugToFile() ) stringBuilder.append( String.format( " %s", CLIFlags.DEBUG_TO_FILE.getLongFlag() ) );
-		if( manager.isCustomConfigDir() ) stringBuilder.append( String.format( " %s %s", CLIFlags.CONFIG_DIR.getLongFlag(), manager.getConfigPath().getParent().toString() ) );
-		return stringBuilder.toString();
-	}
+	public boolean modOSAutostart( final boolean set ) { return new AutostartManager().modAutostart( set ); }
 
 	private void updateUIStatus( final SyncJobContext context, final boolean running, final String message ) {
 		Platform.runLater( () -> {

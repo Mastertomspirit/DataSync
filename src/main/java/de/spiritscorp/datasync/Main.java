@@ -6,7 +6,7 @@ package de.spiritscorp.datasync;
 
 	@author Tom Spirit
 	@date 16.12.2021
-	@version	1.1.0.0-beta
+	@version	1.1.0.0
 	@email tomspirit@spiritscorp.network
 
 	Copyright ©
@@ -49,7 +49,7 @@ public final class Main { // NOPMD ShortClassName
 	/**
 	 * The current version of the application in semantic format, including the development stage.
 	 */
-	public static final String VERSION = "V1.1.0.0-beta";
+	public static final String VERSION = "1.1.0.0";
 
 	/** Debug mode */
 	private static boolean debug;
